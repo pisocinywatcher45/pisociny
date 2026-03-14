@@ -1,0 +1,2418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PISOCINY — The Umbrella of Truth and Justice</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --neon-cyan: #00ffe5;
+    --neon-pink: #ff2d78;
+    --neon-purple: #bf5fff;
+    --neon-yellow: #ffe600;
+    --dark: #07070f;
+    --dark2: #0e0e1a;
+    --white: #ffffff;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--white);
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 13px;
+    cursor: crosshair;
+    overflow-x: hidden;
+  }
+
+  /* SCANLINES */
+  .scanline {
+    pointer-events:none;
+    position:fixed; top:0; left:0; width:100%; height:100%;
+    background: repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.1) 2px,rgba(0,0,0,0.1) 4px);
+    z-index:9999;
+  }
+
+  /* NEON TEXT EFFECTS */
+  .neon-cyan { color: var(--neon-cyan); text-shadow: 0 0 8px var(--neon-cyan), 0 0 20px var(--neon-cyan); }
+  .neon-pink { color: var(--neon-pink); text-shadow: 0 0 8px var(--neon-pink), 0 0 20px var(--neon-pink); }
+  .neon-purple { color: var(--neon-purple); text-shadow: 0 0 8px var(--neon-purple), 0 0 20px var(--neon-purple); }
+  .neon-gold { color: var(--gold); text-shadow: 0 0 8px var(--gold), 0 0 20px var(--gold); }
+  .neon-yellow { color: var(--neon-yellow); text-shadow: 0 0 8px var(--neon-yellow); }
+
+  /* BORDERS */
+  .border-cyan { border: 1px solid var(--neon-cyan); box-shadow: 0 0 8px rgba(0,255,229,0.3), inset 0 0 8px rgba(0,255,229,0.05); }
+  .border-pink { border: 1px solid var(--neon-pink); box-shadow: 0 0 8px rgba(255,45,120,0.3); }
+  .border-gold { border: 1px solid var(--gold); box-shadow: 0 0 8px rgba(201,168,76,0.3); }
+  .border-purple { border: 1px solid var(--neon-purple); box-shadow: 0 0 8px rgba(191,95,255,0.3); }
+
+  /* NAV */
+  nav {
+    position:fixed; top:0; left:0; right:0;
+    padding: 0.8rem 1.5rem;
+    display:flex; justify-content:space-between; align-items:center;
+    background: rgba(7,7,15,0.95);
+    border-bottom: 1px solid var(--neon-cyan);
+    box-shadow: 0 0 20px rgba(0,255,229,0.15);
+    z-index:200;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+  }
+
+  .nav-logo { color: var(--gold); text-shadow: 0 0 10px var(--gold); font-size:14px; }
+  .nav-links { display:flex; gap:1.2rem; flex-wrap:wrap; }
+  .nav-links a { color: rgba(0,255,229,0.6); text-decoration:none; transition:all 0.2s; letter-spacing:0.15em; }
+  .nav-links a:hover { color: var(--neon-cyan); text-shadow: 0 0 8px var(--neon-cyan); }
+  .music-btn {
+    border: 1px solid rgba(201,168,76,0.4);
+    color: rgba(201,168,76,0.6);
+    padding: 0.3rem 0.9rem;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    background: transparent;
+    transition: all 0.3s;
+    box-shadow: 0 0 6px rgba(201,168,76,0.15);
+  }
+  .music-btn:hover, .music-btn.playing {
+    border-color: var(--gold);
+    color: var(--gold);
+    box-shadow: 0 0 12px rgba(201,168,76,0.4);
+    text-shadow: 0 0 8px var(--gold);
+  }
+
+  /* PAGE SECTIONS */
+  .page-section {
+    min-height: 100vh;
+    padding: 7rem 2rem 5rem;
+    max-width: 900px;
+    margin: 0 auto;
+    border-bottom: 1px solid rgba(0,255,229,0.08);
+  }
+
+  .section-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    color: rgba(0,255,229,0.4);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  h2 {
+    font-family: 'IM Fell English', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    color: var(--gold);
+    text-shadow: 0 0 15px rgba(201,168,76,0.5);
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+  }
+
+  h3 {
+    font-family: 'IM Fell English', serif;
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+  }
+
+  p { line-height: 2; color: var(--white); }
+
+  .italic { font-style:italic; color: var(--gold); }
+
+  .quote-box {
+    border-left: 3px solid var(--neon-pink);
+    box-shadow: -4px 0 15px rgba(255,45,120,0.2);
+    padding: 1.5rem 2rem;
+    margin: 2rem 0;
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--white);
+    line-height: 2;
+  }
+
+  .info-box {
+    border: 1px solid rgba(0,255,229,0.2);
+    background: rgba(0,255,229,0.03);
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    text-align:center;
+    padding: 6rem 2rem 3rem;
+    border-bottom: 1px solid rgba(0,255,229,0.08);
+    position: relative;
+  }
+
+  .hero-bg-grid {
+    position:absolute; top:0; left:0; right:0; bottom:0;
+    background-image:
+      linear-gradient(rgba(0,255,229,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,255,229,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events:none;
+  }
+
+  .umbrella-symbol {
+    font-size: 6rem; line-height:1;
+    margin-bottom: 1.5rem; display:block;
+    animation: pulse 4s ease-in-out infinite;
+    position:relative; z-index:1;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.6;transform:scale(0.95)} }
+
+  .hero-title {
+    font-family: 'IM Fell English', serif;
+    font-size: clamp(3rem, 10vw, 6rem);
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    text-shadow: 0 0 30px rgba(201,168,76,0.8), 0 0 60px rgba(201,168,76,0.4);
+    position:relative; z-index:1;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-sub {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.35em;
+    color: rgba(0,255,229,0.5);
+    text-transform:uppercase;
+    margin-bottom: 2rem;
+    position:relative; z-index:1;
+    line-height:2;
+  }
+
+  .transmission {
+    font-size: 13px;
+    color: rgba(255,255,255,0.75);
+    line-height: 2.2;
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+    position:relative; z-index:1;
+  }
+
+  .cta-row { display:flex; gap:1rem; flex-wrap:wrap; justify-content:center; position:relative; z-index:1; }
+
+  .cta-btn {
+    display:inline-block;
+    padding: 0.9rem 2.5rem;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform:uppercase;
+    text-decoration:none;
+    cursor:pointer;
+    background:transparent;
+    transition:all 0.3s;
+  }
+
+  .cta-cyan { border:1px solid var(--neon-cyan); color:var(--neon-cyan); box-shadow:0 0 10px rgba(0,255,229,0.3); }
+  .cta-cyan:hover { background:var(--neon-cyan); color:var(--dark); box-shadow:0 0 25px rgba(0,255,229,0.6); }
+  .cta-pink { border:1px solid var(--neon-pink); color:var(--neon-pink); box-shadow:0 0 10px rgba(255,45,120,0.3); }
+  .cta-pink:hover { background:var(--neon-pink); color:var(--white); box-shadow:0 0 25px rgba(255,45,120,0.6); }
+  .cta-gold { border:1px solid var(--gold); color:var(--gold); box-shadow:0 0 10px rgba(201,168,76,0.3); }
+  .cta-gold:hover { background:var(--gold); color:var(--dark); box-shadow:0 0 25px rgba(201,168,76,0.6); }
+
+  .signal-line { width:1px; height:50px; background:linear-gradient(to bottom,var(--neon-cyan),transparent); margin:2rem auto 0; position:relative; z-index:1; }
+
+  /* PROPHETS */
+  .prophets-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1.5rem; margin-top:2rem; }
+  .prophet-card { padding:1.5rem; position:relative; background: rgba(191,95,255,0.04); border:1px solid rgba(191,95,255,0.3); box-shadow:0 0 15px rgba(191,95,255,0.1); }
+  .prophet-card::before { content:''; position:absolute; left:0;top:0; width:3px;height:100%; background:var(--neon-purple); box-shadow:0 0 10px var(--neon-purple); }
+  .prophet-name { font-family:'IM Fell English',serif; font-size:1.5rem; color:var(--neon-purple); text-shadow:0 0 10px var(--neon-purple); margin-bottom:0.3rem; }
+  .prophet-role { font-family:'Share Tech Mono',monospace; font-size:9px; letter-spacing:0.25em; color:rgba(191,95,255,0.5); text-transform:uppercase; margin-bottom:1rem; }
+  .prophet-desc { font-size:13px; line-height:1.9; color:rgba(255,255,255,0.7); }
+
+  /* RIBS */
+  .ribs-list { list-style:none; margin-top:1.5rem; }
+  .ribs-list li { padding:1.2rem 0; border-bottom:1px solid rgba(255,45,120,0.1); display:flex; gap:1.5rem; align-items:flex-start; }
+  .rib-number { font-family:'Share Tech Mono',monospace; color:rgba(255,45,120,0.5); font-size:10px; letter-spacing:0.15em; min-width:28px; padding-top:3px; }
+  .rib-title { font-family:'IM Fell English',serif; font-size:1rem; color:var(--neon-pink); text-shadow:0 0 8px rgba(255,45,120,0.4); margin-bottom:0.3rem; }
+  .rib-body { font-size:13px; color:rgba(255,255,255,0.65); line-height:1.8; }
+
+  .pole-section { margin-top:2rem; border:1px solid var(--gold); box-shadow:0 0 20px rgba(201,168,76,0.2); padding:2rem; text-align:center; position:relative; }
+  .pole-section::before { content:'THE POLE'; position:absolute; top:-0.6rem; left:50%; transform:translateX(-50%); background:var(--dark); padding:0 1rem; font-family:'Share Tech Mono',monospace; font-size:9px; letter-spacing:0.4em; color:var(--gold); text-shadow:0 0 8px var(--gold); }
+  .pole-title { font-family:'IM Fell English',serif; font-size:1.5rem; color:var(--gold); text-shadow:0 0 12px rgba(201,168,76,0.6); margin-bottom:1rem; }
+
+  /* LSA */
+  .lsa-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1.5rem; margin-top:2rem; }
+  .lsa-box { text-align:center; padding:2rem 1rem; border:1px solid rgba(0,255,229,0.25); background:rgba(0,255,229,0.03); box-shadow:0 0 15px rgba(0,255,229,0.08); }
+  .lsa-word { font-family:'IM Fell English',serif; font-size:2rem; color:var(--neon-cyan); text-shadow:0 0 15px var(--neon-cyan); margin-bottom:0.5rem; }
+  .lsa-def { font-size:13px; color:rgba(255,255,255,0.6); line-height:1.8; }
+
+  /* PRACTICE */
+  .practice-grid { display:flex; flex-direction:column; gap:1rem; margin-top:1.5rem; }
+  .practice-row { display:flex; gap:1.5rem; align-items:flex-start; padding:1.2rem; border:1px solid rgba(0,255,229,0.12); background:rgba(0,255,229,0.02); }
+  .practice-freq { font-family:'Share Tech Mono',monospace; font-size:9px; letter-spacing:0.2em; color:var(--neon-cyan); text-transform:uppercase; min-width:80px; padding-top:3px; }
+  .practice-name { font-family:'IM Fell English',serif; font-size:1rem; color:var(--white); margin-bottom:0.3rem; }
+  .practice-desc { font-size:13px; color:rgba(255,255,255,0.6); line-height:1.7; }
+
+  /* MASCOTS */
+  .mascots-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1.5rem; margin-top:2rem; }
+  .mascot-card { padding:1.5rem; border:1px solid rgba(201,168,76,0.25); text-align:center; background:rgba(201,168,76,0.03); }
+  .mascot-icon { font-size:2.5rem; display:block; margin-bottom:1rem; }
+  .mascot-name { font-family:'IM Fell English',serif; font-size:1.2rem; color:var(--gold); text-shadow:0 0 8px rgba(201,168,76,0.4); margin-bottom:0.3rem; }
+  .mascot-role { font-family:'Share Tech Mono',monospace; font-size:9px; letter-spacing:0.2em; color:rgba(201,168,76,0.4); text-transform:uppercase; margin-bottom:0.8rem; }
+  .mascot-desc { font-size:13px; color:rgba(255,255,255,0.6); line-height:1.8; }
+
+  /* RECIPE BOOK */
+  .recipe-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1.5rem; margin-top:2rem; }
+  .recipe-card { padding:1.5rem; border:1px solid rgba(255,230,0,0.25); background:rgba(255,230,0,0.03); box-shadow:0 0 15px rgba(255,230,0,0.05); }
+  .recipe-name { font-family:'IM Fell English',serif; font-size:1.1rem; color:var(--neon-yellow); text-shadow:0 0 10px rgba(255,230,0,0.5); margin-bottom:0.3rem; }
+  .recipe-type { font-family:'Share Tech Mono',monospace; font-size:9px; letter-spacing:0.25em; color:rgba(255,230,0,0.4); text-transform:uppercase; margin-bottom:1rem; }
+  .recipe-desc { font-size:13px; color:rgba(255,255,255,0.65); line-height:1.9; }
+  .recipe-effect { margin-top:0.8rem; font-size:12px; color:rgba(255,230,0,0.6); font-style:italic; }
+
+  /* FREQ BAR */
+  .freq-bar { display:flex; gap:3px; justify-content:center; margin:2rem 0; }
+  .freq-bar span { display:inline-block; width:3px; background:var(--neon-cyan); box-shadow:0 0 6px var(--neon-cyan); animation:freq 1.5s ease-in-out infinite; }
+  @keyframes freq { 0%,100%{height:6px;opacity:0.25} 50%{height:28px;opacity:1} }
+
+  /* ─── MINI GAME ─── */
+  #game-section { background:rgba(0,255,229,0.02); }
+  .game-container {
+    border:2px solid var(--neon-cyan);
+    box-shadow:0 0 30px rgba(0,255,229,0.2), inset 0 0 30px rgba(0,255,229,0.03);
+    background: #040410;
+    padding:2rem;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+
+  #game-canvas {
+    display:block;
+    margin:0 auto;
+    border:1px solid rgba(0,255,229,0.2);
+    background:#020208;
+    cursor:crosshair;
+    max-width:100%;
+  }
+
+  .game-ui { display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; flex-wrap:wrap; gap:1rem; }
+  .game-stat { font-family:'Share Tech Mono',monospace; font-size:11px; letter-spacing:0.15em; }
+  .game-stat span { color:var(--neon-cyan); font-size:14px; font-weight:bold; }
+
+  .game-btn {
+    border:1px solid var(--neon-cyan); color:var(--neon-cyan);
+    padding:0.5rem 1.5rem; font-family:'Share Tech Mono',monospace;
+    font-size:10px; letter-spacing:0.2em; text-transform:uppercase;
+    cursor:pointer; background:transparent; transition:all 0.2s;
+    box-shadow:0 0 8px rgba(0,255,229,0.2);
+  }
+  .game-btn:hover { background:var(--neon-cyan); color:var(--dark); box-shadow:0 0 20px rgba(0,255,229,0.5); }
+
+  .game-msg {
+    font-family:'IM Fell English',serif;
+    font-size:1rem;
+    color:var(--neon-yellow);
+    text-shadow:0 0 10px var(--neon-yellow);
+    min-height:1.5rem;
+    margin-top:0.8rem;
+  }
+
+  .game-instructions { font-size:12px; color:rgba(255,255,255,0.5); margin-top:0.8rem; line-height:1.8; }
+
+  /* QUIZ */
+  .quiz-wrap { max-width:620px; margin:0 auto; }
+  .progress-label { font-family:'Share Tech Mono',monospace; font-size:10px; letter-spacing:0.25em; color:rgba(0,255,229,0.4); text-align:right; margin-bottom:0.5rem; }
+  .progress-bar { height:2px; background:rgba(0,255,229,0.15); margin-bottom:2.5rem; }
+  .progress-fill { height:100%; background:var(--neon-cyan); box-shadow:0 0 8px var(--neon-cyan); transition:width 0.5s ease; }
+  .question-block { display:none; }
+  .question-block.active { display:block; }
+  .q-label { font-family:'Share Tech Mono',monospace; font-size:10px; letter-spacing:0.3em; color:rgba(0,255,229,0.35); text-transform:uppercase; margin-bottom:1rem; }
+  .q-text { font-family:'IM Fell English',serif; font-size:1.3rem; line-height:1.5; color:var(--white); margin-bottom:1.5rem; }
+  .q-sub { font-size:12px; color:rgba(255,255,255,0.45); line-height:1.8; margin-bottom:1.5rem; margin-top:-1rem; }
+  .options { display:flex; flex-direction:column; gap:0.75rem; }
+  .option { border:1px solid rgba(0,255,229,0.2); padding:1rem 1.5rem; cursor:pointer; font-size:13px; color:rgba(255,255,255,0.65); line-height:1.7; transition:all 0.2s; background:transparent; text-align:left; font-family:'Times New Roman',serif; position:relative; }
+  .option::before { content:''; position:absolute; left:0;top:0; width:2px;height:100%; background:var(--neon-cyan); box-shadow:0 0 8px var(--neon-cyan); transform:scaleY(0); transition:transform 0.2s; }
+  .option:hover { color:var(--white); border-color:rgba(0,255,229,0.5); background:rgba(0,255,229,0.04); }
+  .option:hover::before { transform:scaleY(1); }
+  .option.selected { color:var(--neon-cyan); border-color:var(--neon-cyan); background:rgba(0,255,229,0.06); box-shadow:0 0 10px rgba(0,255,229,0.1); }
+  .option.selected::before { transform:scaleY(1); }
+  .quiz-nav { display:flex; justify-content:space-between; align-items:center; margin-top:2rem; }
+  .qbtn { border:1px solid var(--neon-cyan); color:var(--neon-cyan); padding:0.7rem 1.8rem; font-family:'Share Tech Mono',monospace; font-size:10px; letter-spacing:0.2em; text-transform:uppercase; cursor:pointer; background:transparent; transition:all 0.2s; box-shadow:0 0 8px rgba(0,255,229,0.2); }
+  .qbtn:hover { background:var(--neon-cyan); color:var(--dark); box-shadow:0 0 20px rgba(0,255,229,0.5); }
+  .qbtn:disabled { opacity:0.2; cursor:not-allowed; box-shadow:none; }
+  .qbtn:disabled:hover { background:transparent; color:var(--neon-cyan); }
+  .qbtn-ghost { border-color:rgba(0,255,229,0.25); color:rgba(0,255,229,0.35); box-shadow:none; }
+  .qbtn-ghost:hover { background:rgba(0,255,229,0.1); color:var(--neon-cyan); border-color:var(--neon-cyan); }
+  .result-area { display:none; }
+  .result-area.show { display:block; text-align:center; padding:2rem 0; }
+  .result-symbol { font-size:5rem; display:block; margin-bottom:1.5rem; }
+  .result-title { font-family:'IM Fell English',serif; font-size:2.2rem; color:var(--gold); text-shadow:0 0 20px rgba(201,168,76,0.6); margin-bottom:0.8rem; }
+  .result-verdict { font-family:'Share Tech Mono',monospace; font-size:10px; letter-spacing:0.35em; text-transform:uppercase; margin-bottom:2rem; }
+  .result-text { font-size:13px; color:rgba(255,255,255,0.75); line-height:2.1; margin-bottom:2rem; text-align:left; border-left:3px solid var(--neon-pink); box-shadow:-4px 0 15px rgba(255,45,120,0.15); padding:1.5rem; }
+  .result-text.dim { border-color:rgba(0,255,229,0.25); box-shadow:none; }
+  .retry-btn { border:1px solid rgba(0,255,229,0.25); color:rgba(0,255,229,0.4); padding:0.5rem 1.5rem; font-family:'Share Tech Mono',monospace; font-size:10px; letter-spacing:0.2em; text-transform:uppercase; cursor:pointer; background:transparent; margin-top:1.5rem; transition:all 0.2s; }
+  .retry-btn:hover { color:var(--neon-cyan); border-color:var(--neon-cyan); box-shadow:0 0 10px rgba(0,255,229,0.3); }
+
+
+  /* CALENDAR */
+  .cal-form { display:flex; gap:1rem; align-items:center; flex-wrap:wrap; margin:2rem 0; }
+  .cal-input {
+    background: rgba(0,255,229,0.05);
+    border: 1px solid rgba(0,255,229,0.3);
+    color: var(--white);
+    padding: 0.7rem 1rem;
+    font-family: 'Times New Roman', serif;
+    font-size: 13px;
+    box-shadow: 0 0 8px rgba(0,255,229,0.1);
+    outline: none;
+  }
+  .cal-input:focus { border-color: var(--neon-cyan); box-shadow: 0 0 15px rgba(0,255,229,0.25); }
+  .cal-results { margin-top:1.5rem; display:none; }
+  .cal-results.show { display:block; }
+  .cal-category { margin-bottom:1.5rem; }
+  .cal-cat-title { font-family:'Share Tech Mono',monospace; font-size:10px; letter-spacing:0.3em; text-transform:uppercase; margin-bottom:0.8rem; }
+  .cal-item {
+    display:flex; justify-content:space-between; align-items:center;
+    padding:0.8rem 1rem; margin-bottom:0.5rem;
+    border:1px solid rgba(0,255,229,0.1);
+    background:rgba(0,255,229,0.02);
+    font-size:13px;
+  }
+  .cal-date { font-family:'Share Tech Mono',monospace; font-size:11px; }
+  .cal-label { color:rgba(255,255,255,0.65); }
+  .cal-item.annual { border-color:rgba(201,168,76,0.3); background:rgba(201,168,76,0.04); }
+  .cal-item.quarterly { border-color:rgba(191,95,255,0.25); background:rgba(191,95,255,0.03); }
+  .cal-item.weekly { border-color:rgba(0,255,229,0.1); }
+
+  /* SIGNAL WALL */
+  .signal-wall { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1.2rem; margin-top:2rem; }
+  .signal-card {
+    padding:1.5rem;
+    border:1px solid rgba(255,45,120,0.2);
+    background:rgba(255,45,120,0.03);
+    position:relative;
+  }
+  .signal-card::before { content:'"'; position:absolute; top:0.5rem; left:1rem; font-family:'IM Fell English',serif; font-size:3rem; color:rgba(255,45,120,0.15); line-height:1; }
+  .signal-text { font-size:13px; color:rgba(255,255,255,0.7); line-height:1.9; font-style:italic; margin-bottom:1rem; }
+  .signal-meta { font-family:'Share Tech Mono',monospace; font-size:9px; letter-spacing:0.2em; color:rgba(255,45,120,0.4); }
+  .signal-add { margin-top:2rem; }
+  .signal-textarea {
+    width:100%; height:80px;
+    background:rgba(255,45,120,0.04);
+    border:1px solid rgba(255,45,120,0.2);
+    color:var(--white);
+    padding:1rem;
+    font-family:'Times New Roman',serif;
+    font-size:13px;
+    resize:none;
+    outline:none;
+    display:block;
+    margin-bottom:0.8rem;
+  }
+  .signal-textarea:focus { border-color:var(--neon-pink); box-shadow:0 0 10px rgba(255,45,120,0.2); }
+  .signal-textarea::placeholder { color:rgba(255,255,255,0.25); }
+
+  /* SCOTT TOOL */
+  .invite-options { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1rem; margin:1.5rem 0; }
+  .invite-opt {
+    padding:1rem;
+    border:1px solid rgba(0,255,229,0.15);
+    cursor:pointer;
+    transition:all 0.2s;
+    background:transparent;
+    color:rgba(255,255,255,0.6);
+    font-family:'Times New Roman',serif;
+    font-size:13px;
+    text-align:left;
+    line-height:1.7;
+  }
+  .invite-opt:hover { border-color:var(--neon-cyan); color:var(--white); background:rgba(0,255,229,0.04); }
+  .invite-opt.active { border-color:var(--neon-cyan); color:var(--neon-cyan); background:rgba(0,255,229,0.06); box-shadow:0 0 10px rgba(0,255,229,0.1); }
+  .invite-opt-title { font-family:'IM Fell English',serif; font-size:1rem; margin-bottom:0.3rem; }
+  .invite-output {
+    border:1px solid rgba(0,255,229,0.2);
+    background:rgba(0,255,229,0.03);
+    padding:1.5rem;
+    font-size:13px;
+    color:rgba(255,255,255,0.75);
+    line-height:2;
+    margin:1.5rem 0;
+    min-height:120px;
+    white-space:pre-wrap;
+    display:none;
+  }
+  .invite-output.show { display:block; }
+  .copy-confirm { font-family:'Share Tech Mono',monospace; font-size:10px; letter-spacing:0.2em; color:var(--neon-cyan); display:none; margin-left:1rem; }
+  .copy-confirm.show { display:inline; }
+
+
+  /* TIMELINE */
+  .timeline { position:relative; margin:2rem 0; padding-left:2rem; }
+  .timeline::before { content:''; position:absolute; left:0; top:0; bottom:0; width:2px; background:linear-gradient(to bottom, rgba(201,168,76,0.8), rgba(0,255,229,0.8), rgba(191,95,255,0.8)); box-shadow:0 0 8px rgba(0,255,229,0.3); }
+  .tl-item { position:relative; margin-bottom:2.5rem; cursor:pointer; }
+  .tl-dot { position:absolute; left:-2.4rem; top:0.2rem; width:14px; height:14px; border:2px solid; border-radius:50%; background:var(--dark); transition:all 0.3s; }
+  .tl-dot:hover { transform:scale(1.4); }
+  .tl-year { font-family:'Share Tech Mono',monospace; font-size:10px; letter-spacing:0.3em; margin-bottom:0.4rem; }
+  .tl-title { font-family:'IM Fell English',serif; font-size:1.1rem; margin-bottom:0.4rem; }
+  .tl-desc { font-size:13px; color:rgba(255,255,255,0.6); line-height:1.8; max-height:0; overflow:hidden; transition:max-height 0.5s ease; }
+  .tl-desc.open { max-height:200px; }
+  .tl-item:nth-child(1) .tl-dot { border-color:var(--gold); box-shadow:0 0 8px var(--gold); }
+  .tl-item:nth-child(2) .tl-dot { border-color:var(--neon-purple); box-shadow:0 0 8px var(--neon-purple); }
+  .tl-item:nth-child(3) .tl-dot { border-color:var(--neon-cyan); box-shadow:0 0 8px var(--neon-cyan); }
+  .tl-item:nth-child(4) .tl-dot { border-color:var(--neon-pink); box-shadow:0 0 8px var(--neon-pink); }
+  .tl-item:nth-child(5) .tl-dot { border-color:var(--gold); box-shadow:0 0 8px var(--gold); }
+
+  /* GLOSSARY */
+  .glossary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1rem; margin-top:2rem; }
+  .gloss-card { padding:1.2rem; border:1px solid rgba(255,230,0,0.15); background:rgba(255,230,0,0.02); }
+  .gloss-term { font-family:'IM Fell English',serif; font-size:1.1rem; color:var(--neon-yellow); text-shadow:0 0 8px rgba(255,230,0,0.4); margin-bottom:0.4rem; }
+  .gloss-type { font-family:'Share Tech Mono',monospace; font-size:9px; letter-spacing:0.25em; color:rgba(255,230,0,0.3); text-transform:uppercase; margin-bottom:0.6rem; }
+  .gloss-def { font-size:13px; color:rgba(255,255,255,0.65); line-height:1.8; }
+
+  /* PROPHET ARCHIVE */
+  .archive-tabs { display:flex; gap:1rem; margin:2rem 0 0; flex-wrap:wrap; }
+  .archive-tab { border:1px solid rgba(191,95,255,0.3); color:rgba(191,95,255,0.5); padding:0.6rem 1.5rem; font-family:'Share Tech Mono',monospace; font-size:10px; letter-spacing:0.2em; text-transform:uppercase; cursor:pointer; background:transparent; transition:all 0.2s; }
+  .archive-tab:hover,.archive-tab.active { border-color:var(--neon-purple); color:var(--neon-purple); background:rgba(191,95,255,0.06); box-shadow:0 0 12px rgba(191,95,255,0.2); }
+  .archive-panel { display:none; padding:2rem; border:1px solid rgba(191,95,255,0.2); background:rgba(191,95,255,0.03); margin-top:-1px; }
+  .archive-panel.active { display:block; }
+  .archive-prophet-name { font-family:'IM Fell English',serif; font-size:2rem; color:var(--neon-purple); text-shadow:0 0 15px rgba(191,95,255,0.5); margin-bottom:0.3rem; }
+  .archive-role { font-family:'Share Tech Mono',monospace; font-size:10px; letter-spacing:0.3em; color:rgba(191,95,255,0.4); text-transform:uppercase; margin-bottom:1.5rem; }
+  .archive-body { font-size:13px; color:rgba(255,255,255,0.7); line-height:2; margin-bottom:1.5rem; }
+  .archive-quote { border-left:3px solid var(--neon-purple); box-shadow:-4px 0 12px rgba(191,95,255,0.15); padding:1rem 1.5rem; font-family:'IM Fell English',serif; font-style:italic; font-size:1rem; color:var(--white); line-height:1.9; margin-top:1.5rem; }
+
+  /* PLEDGE CEREMONY */
+  .pledge-stages { position:relative; }
+  .pledge-stage { display:none; text-align:center; padding:2rem 0; }
+  .pledge-stage.active { display:block; }
+  .pledge-question { font-family:'IM Fell English',serif; font-size:1.4rem; color:var(--white); line-height:1.6; margin-bottom:2rem; }
+  .pledge-confirm-btn { border:2px solid var(--gold); color:var(--gold); padding:1rem 3rem; font-family:'Share Tech Mono',monospace; font-size:11px; letter-spacing:0.3em; text-transform:uppercase; cursor:pointer; background:transparent; transition:all 0.4s; box-shadow:0 0 20px rgba(201,168,76,0.2); display:block; margin:0 auto 1rem; }
+  .pledge-confirm-btn:hover { background:var(--gold); color:var(--dark); box-shadow:0 0 40px rgba(201,168,76,0.5); }
+  .pledge-skip { font-family:'Share Tech Mono',monospace; font-size:10px; letter-spacing:0.2em; color:rgba(255,255,255,0.2); cursor:pointer; background:none; border:none; text-transform:uppercase; }
+  .pledge-skip:hover { color:rgba(255,255,255,0.5); }
+  .pledge-mantra { font-family:'IM Fell English',serif; font-style:italic; font-size:1.1rem; color:var(--gold); line-height:2.2; text-shadow:0 0 15px rgba(201,168,76,0.4); margin:2rem 0; }
+  .pledge-final-symbol { font-size:6rem; animation:pulse 3s ease-in-out infinite; display:block; margin-bottom:1rem; }
+  .pledge-final-title { font-family:'IM Fell English',serif; font-size:2.5rem; color:var(--gold); text-shadow:0 0 30px rgba(201,168,76,0.7); margin-bottom:1rem; }
+  .pledge-final-text { font-size:13px; color:rgba(255,255,255,0.7); line-height:2; max-width:500px; margin:0 auto; }
+
+  /* VISUALIZER */
+  #viz-canvas { display:block; width:100%; height:60px; margin:1rem 0; }
+
+
+  /* TIMER */
+  .timer-display { text-align:center; padding:2.5rem; border:1px solid rgba(0,255,229,0.2); background:rgba(0,255,229,0.03); margin:2rem 0; }
+  .countdown-label { font-family:'Share Tech Mono',monospace; font-size:10px; letter-spacing:0.4em; color:rgba(0,255,229,0.4); text-transform:uppercase; margin-bottom:1rem; }
+  .countdown-time { font-family:'Share Tech Mono',monospace; font-size:clamp(2rem,6vw,3.5rem); color:var(--neon-cyan); text-shadow:0 0 20px var(--neon-cyan); letter-spacing:0.1em; margin-bottom:0.5rem; }
+  .countdown-day { font-family:'IM Fell English',serif; font-size:1rem; color:rgba(255,255,255,0.5); margin-bottom:2rem; }
+  .session-area { border-top:1px solid rgba(0,255,229,0.1); padding-top:2rem; margin-top:1rem; }
+  .session-timer { font-family:'Share Tech Mono',monospace; font-size:2rem; color:var(--gold); text-shadow:0 0 15px rgba(201,168,76,0.5); margin:1rem 0; }
+  .session-label { font-family:'Share Tech Mono',monospace; font-size:10px; letter-spacing:0.3em; color:rgba(201,168,76,0.4); text-transform:uppercase; margin-bottom:0.5rem; }
+  .timer-btns { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; margin-top:1rem; }
+
+  /* EFFECTS GUIDE */
+  .effects-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1rem; margin-top:2rem; }
+  .effect-card { padding:1.5rem; border:1px solid rgba(191,95,255,0.2); background:rgba(191,95,255,0.03); cursor:pointer; transition:all 0.3s; }
+  .effect-card:hover { border-color:rgba(191,95,255,0.5); background:rgba(191,95,255,0.06); box-shadow:0 0 15px rgba(191,95,255,0.1); }
+  .effect-card.active { border-color:var(--neon-purple); background:rgba(191,95,255,0.08); }
+  .effect-name { font-family:'IM Fell English',serif; font-size:1.1rem; color:var(--neon-purple); text-shadow:0 0 8px rgba(191,95,255,0.4); margin-bottom:0.3rem; }
+  .effect-when { font-family:'Share Tech Mono',monospace; font-size:9px; letter-spacing:0.2em; color:rgba(191,95,255,0.4); text-transform:uppercase; margin-bottom:0.8rem; }
+  .effect-desc { font-size:13px; color:rgba(255,255,255,0.65); line-height:1.8; margin-bottom:0.8rem; }
+  .effect-action { font-size:12px; color:rgba(0,255,229,0.7); line-height:1.7; border-top:1px solid rgba(191,95,255,0.15); padding-top:0.8rem; display:none; }
+  .effect-card.active .effect-action { display:block; }
+
+  /* SCRIPTURE READER */
+  .scripture-topics { display:flex; gap:0.75rem; flex-wrap:wrap; margin:1.5rem 0; }
+  .scripture-topic { border:1px solid rgba(255,230,0,0.2); color:rgba(255,230,0,0.5); padding:0.4rem 1rem; font-family:'Share Tech Mono',monospace; font-size:9px; letter-spacing:0.2em; text-transform:uppercase; cursor:pointer; background:transparent; transition:all 0.2s; }
+  .scripture-topic:hover,.scripture-topic.active { border-color:var(--neon-yellow); color:var(--neon-yellow); background:rgba(255,230,0,0.06); box-shadow:0 0 10px rgba(255,230,0,0.15); }
+  .scripture-passage { display:none; border:1px solid rgba(255,230,0,0.15); background:rgba(255,230,0,0.02); padding:2rem; margin-top:1rem; }
+  .scripture-passage.active { display:block; }
+  .scripture-passage-title { font-family:'Share Tech Mono',monospace; font-size:10px; letter-spacing:0.3em; color:rgba(255,230,0,0.4); text-transform:uppercase; margin-bottom:1.5rem; }
+  .scripture-text { font-family:'IM Fell English',serif; font-size:1rem; color:rgba(255,255,255,0.8); line-height:2.2; }
+  .scripture-text p { margin-bottom:1.2rem; }
+
+  /* FAQ */
+  .faq-list { margin-top:2rem; }
+  .faq-item { border-bottom:1px solid rgba(255,45,120,0.1); }
+  .faq-q { display:flex; justify-content:space-between; align-items:center; padding:1.2rem 0; cursor:pointer; font-family:'IM Fell English',serif; font-size:1.05rem; color:var(--white); line-height:1.4; }
+  .faq-q:hover { color:var(--neon-pink); }
+  .faq-arrow { font-family:'Share Tech Mono',monospace; font-size:12px; color:rgba(255,45,120,0.5); transition:transform 0.3s; min-width:20px; text-align:right; }
+  .faq-a { max-height:0; overflow:hidden; transition:max-height 0.4s ease; font-size:13px; color:rgba(255,255,255,0.65); line-height:2; }
+  .faq-a.open { max-height:300px; padding-bottom:1.2rem; }
+  .faq-item.open .faq-arrow { transform:rotate(90deg); color:var(--neon-pink); }
+
+  /* BULLETIN */
+  .bulletin-list { margin-top:2rem; display:flex; flex-direction:column; gap:1.2rem; }
+  .bulletin-item { padding:1.5rem; border:1px solid rgba(0,255,229,0.15); background:rgba(0,255,229,0.02); position:relative; padding-left:2rem; }
+  .bulletin-item::before { content:''; position:absolute; left:0;top:0; width:3px;height:100%; background:var(--neon-cyan); box-shadow:0 0 8px var(--neon-cyan); }
+  .bulletin-date { font-family:'Share Tech Mono',monospace; font-size:9px; letter-spacing:0.25em; color:rgba(0,255,229,0.35); text-transform:uppercase; margin-bottom:0.5rem; }
+  .bulletin-from { font-family:'Share Tech Mono',monospace; font-size:9px; letter-spacing:0.2em; color:rgba(0,255,229,0.5); margin-bottom:0.8rem; }
+  .bulletin-title { font-family:'IM Fell English',serif; font-size:1.1rem; color:var(--white); margin-bottom:0.5rem; }
+  .bulletin-body { font-size:13px; color:rgba(255,255,255,0.65); line-height:1.9; }
+
+  /* CONTACT */
+  .contact-box { border:1px solid rgba(201,168,76,0.25); background:rgba(201,168,76,0.03); padding:2.5rem; text-align:center; margin-top:2rem; box-shadow:0 0 30px rgba(201,168,76,0.05); }
+  .contact-symbol { font-size:3rem; display:block; margin-bottom:1.5rem; }
+  .contact-intro { font-size:13px; color:rgba(255,255,255,0.65); line-height:2; margin-bottom:2rem; }
+  .contact-email { font-family:'Share Tech Mono',monospace; font-size:1rem; color:var(--gold); text-shadow:0 0 10px rgba(201,168,76,0.4); letter-spacing:0.1em; display:block; margin-bottom:2rem; text-decoration:none; border:1px solid rgba(201,168,76,0.3); padding:1rem 2rem; display:inline-block; transition:all 0.3s; }
+  .contact-email:hover { background:rgba(201,168,76,0.1); box-shadow:0 0 20px rgba(201,168,76,0.2); }
+  .contact-note { font-family:'Share Tech Mono',monospace; font-size:10px; letter-spacing:0.2em; color:rgba(255,255,255,0.25); line-height:2; }
+
+
+  /* MANIFESTO */
+  .manifesto-nav { display:flex; gap:0.75rem; flex-wrap:wrap; margin:1.5rem 0; }
+  .mf-tab { border:1px solid rgba(201,168,76,0.2); color:rgba(201,168,76,0.4); padding:0.4rem 1rem; font-family:'Share Tech Mono',monospace; font-size:9px; letter-spacing:0.2em; text-transform:uppercase; cursor:pointer; background:transparent; transition:all 0.2s; }
+  .mf-tab:hover,.mf-tab.active { border-color:var(--gold); color:var(--gold); background:rgba(201,168,76,0.06); box-shadow:0 0 10px rgba(201,168,76,0.15); }
+  .mf-section { display:none; }
+  .mf-section.active { display:block; }
+  .mf-chapter { margin-bottom:2.5rem; }
+  .mf-chapter-title { font-family:'Share Tech Mono',monospace; font-size:10px; letter-spacing:0.35em; color:rgba(201,168,76,0.4); text-transform:uppercase; margin-bottom:1.2rem; border-bottom:1px solid rgba(201,168,76,0.1); padding-bottom:0.5rem; }
+  .mf-body { font-family:'IM Fell English',serif; font-size:1rem; color:rgba(255,255,255,0.8); line-height:2.3; margin-bottom:1rem; }
+  .mf-rule { display:flex; gap:1.5rem; margin-bottom:1.5rem; padding:1rem; border-left:2px solid rgba(201,168,76,0.3); }
+  .mf-rule-num { font-family:'Share Tech Mono',monospace; color:rgba(201,168,76,0.4); font-size:10px; min-width:28px; padding-top:3px; }
+  .mf-rule-text { font-family:'IM Fell English',serif; font-size:1rem; color:rgba(255,255,255,0.8); line-height:2; }
+  .mf-rule-title { color:var(--gold); font-style:italic; margin-bottom:0.4rem; }
+  .mf-declaration { border:1px solid rgba(201,168,76,0.2); padding:2rem; text-align:center; margin-bottom:1.5rem; background:rgba(201,168,76,0.02); }
+  .mf-declaration-title { font-family:'Share Tech Mono',monospace; font-size:9px; letter-spacing:0.3em; color:rgba(201,168,76,0.4); text-transform:uppercase; margin-bottom:1rem; }
+  .mf-declaration-text { font-family:'IM Fell English',serif; font-style:italic; font-size:1.05rem; color:var(--gold); line-height:2.2; }
+
+  /* JOURNAL */
+  .journal-entries { margin-bottom:1.5rem; max-height:400px; overflow-y:auto; display:flex; flex-direction:column; gap:1rem; }
+  .journal-entries::-webkit-scrollbar { width:3px; }
+  .journal-entries::-webkit-scrollbar-track { background:rgba(255,255,255,0.05); }
+  .journal-entries::-webkit-scrollbar-thumb { background:rgba(0,255,229,0.3); }
+  .journal-entry { padding:1.2rem; border:1px solid rgba(0,255,229,0.12); background:rgba(0,255,229,0.02); position:relative; }
+  .journal-entry-date { font-family:'Share Tech Mono',monospace; font-size:9px; letter-spacing:0.2em; color:rgba(0,255,229,0.35); margin-bottom:0.5rem; }
+  .journal-entry-type { font-family:'Share Tech Mono',monospace; font-size:9px; letter-spacing:0.15em; color:rgba(201,168,76,0.4); margin-bottom:0.6rem; }
+  .journal-entry-text { font-size:13px; color:rgba(255,255,255,0.7); line-height:1.9; }
+  .journal-delete { position:absolute; top:0.8rem; right:0.8rem; background:none; border:none; color:rgba(255,45,120,0.3); cursor:pointer; font-size:12px; font-family:'Share Tech Mono',monospace; }
+  .journal-delete:hover { color:var(--neon-pink); }
+  .journal-form { border:1px solid rgba(0,255,229,0.15); padding:1.5rem; background:rgba(0,255,229,0.02); }
+  .journal-type-select { background:rgba(0,0,0,0.4); border:1px solid rgba(0,255,229,0.25); color:rgba(0,255,229,0.7); padding:0.5rem 1rem; font-family:'Share Tech Mono',monospace; font-size:11px; letter-spacing:0.1em; margin-bottom:1rem; width:100%; outline:none; }
+  .journal-textarea { width:100%; height:100px; background:rgba(0,0,0,0.3); border:1px solid rgba(0,255,229,0.15); color:var(--white); padding:1rem; font-family:'Times New Roman',serif; font-size:13px; resize:vertical; outline:none; margin-bottom:1rem; display:block; }
+  .journal-textarea:focus { border-color:var(--neon-cyan); box-shadow:0 0 10px rgba(0,255,229,0.15); }
+  .journal-textarea::placeholder { color:rgba(255,255,255,0.2); }
+  .journal-empty { font-family:'Share Tech Mono',monospace; font-size:11px; letter-spacing:0.2em; color:rgba(255,255,255,0.2); text-align:center; padding:2rem; }
+
+  /* BREATHING GUIDE */
+  .breathe-container { text-align:center; padding:2rem 0; }
+  .breathe-circle-wrap { position:relative; width:200px; height:200px; margin:2rem auto; }
+  .breathe-circle { width:200px; height:200px; border-radius:50%; border:2px solid rgba(0,255,229,0.3); display:flex; align-items:center; justify-content:center; position:relative; transition:transform 4s ease-in-out, border-color 0.5s; }
+  .breathe-circle.expanding { transform:scale(1.4); border-color:var(--neon-cyan); box-shadow:0 0 40px rgba(0,255,229,0.3); }
+  .breathe-circle.holding { transform:scale(1.4); border-color:var(--gold); box-shadow:0 0 40px rgba(201,168,76,0.3); }
+  .breathe-circle.shrinking { transform:scale(1); border-color:rgba(191,95,255,0.4); box-shadow:0 0 20px rgba(191,95,255,0.2); }
+  .breathe-text { font-family:'IM Fell English',serif; font-size:1.2rem; color:var(--white); }
+  .breathe-phase { font-family:'Share Tech Mono',monospace; font-size:10px; letter-spacing:0.3em; color:rgba(0,255,229,0.6); text-transform:uppercase; margin:1rem 0 0.3rem; }
+  .breathe-count { font-family:'Share Tech Mono',monospace; font-size:3rem; color:var(--neon-cyan); text-shadow:0 0 20px var(--neon-cyan); min-height:4rem; display:flex; align-items:center; justify-content:center; }
+  .breathe-cycles { font-size:12px; color:rgba(255,255,255,0.35); margin-top:1rem; font-family:'Share Tech Mono',monospace; letter-spacing:0.15em; }
+  .breathe-instruction { font-size:13px; color:rgba(255,255,255,0.55); line-height:1.9; max-width:500px; margin:0 auto 2rem; }
+
+  /* SOUNDBOARD */
+  .sounds-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:1rem; margin-top:2rem; }
+  .sound-btn { border:1px solid rgba(191,95,255,0.2); padding:1.5rem 1rem; text-align:center; cursor:pointer; background:transparent; transition:all 0.3s; position:relative; overflow:hidden; }
+  .sound-btn:hover { border-color:rgba(191,95,255,0.5); background:rgba(191,95,255,0.05); }
+  .sound-btn.active { border-color:var(--neon-purple); background:rgba(191,95,255,0.1); box-shadow:0 0 20px rgba(191,95,255,0.2); }
+  .sound-icon { font-size:2rem; display:block; margin-bottom:0.5rem; }
+  .sound-name { font-family:'Share Tech Mono',monospace; font-size:9px; letter-spacing:0.2em; color:rgba(191,95,255,0.6); text-transform:uppercase; margin-bottom:0.5rem; display:block; }
+  .sound-status { font-family:'Share Tech Mono',monospace; font-size:9px; letter-spacing:0.1em; color:rgba(255,255,255,0.25); }
+  .sound-btn.active .sound-status { color:var(--neon-purple); }
+  .vol-row { display:flex; align-items:center; gap:1rem; margin-top:1.5rem; }
+  .vol-label { font-family:'Share Tech Mono',monospace; font-size:10px; letter-spacing:0.2em; color:rgba(255,255,255,0.3); min-width:120px; }
+  .vol-slider { flex:1; accent-color:var(--neon-purple); }
+
+  /* WISDOM */
+  .wisdom-display { text-align:center; padding:3rem 2rem; border:1px solid rgba(255,45,120,0.15); background:rgba(255,45,120,0.02); margin:2rem 0; min-height:200px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .wisdom-text { font-family:'IM Fell English',serif; font-style:italic; font-size:1.15rem; color:var(--white); line-height:2.2; max-width:600px; margin-bottom:1.5rem; transition:opacity 0.5s; }
+  .wisdom-source { font-family:'Share Tech Mono',monospace; font-size:10px; letter-spacing:0.25em; color:rgba(255,45,120,0.45); text-transform:uppercase; }
+  .wisdom-dots { display:flex; gap:6px; justify-content:center; margin-top:1.5rem; }
+  .wisdom-dot { width:6px; height:6px; border-radius:50%; background:rgba(255,45,120,0.2); cursor:pointer; transition:all 0.2s; }
+  .wisdom-dot.active { background:var(--neon-pink); box-shadow:0 0 8px var(--neon-pink); }
+
+  footer { text-align:center; padding:4rem 2rem; border-top:1px solid rgba(0,255,229,0.15); font-family:'Share Tech Mono',monospace; font-size:10px; letter-spacing:0.3em; color:rgba(255,255,255,0.2); text-transform:uppercase; line-height:2.5; }
+
+  @media (max-width:600px) {
+    nav { padding:0.8rem 1rem; }
+    .nav-links { gap:0.8rem; font-size:9px; }
+    .page-section { padding:6rem 1.2rem 4rem; }
+    .game-ui { flex-direction:column; }
+  }
+</style>
+</head>
+<body>
+<div class="scanline"></div>
+
+<nav>
+  <span class="nav-logo">☂ PISOCINY</span>
+  <button class="music-btn" id="music-btn" onclick="toggleMusic()">♪ PLAY</button>
+  <div class="nav-links">
+    <a href="#truth">Truth</a>
+    <a href="#prophets">Prophets</a>
+    <a href="#ribs">Ribs</a>
+    <a href="#lsa">L.S.A.</a>
+    <a href="#practice">Practice</a>
+    <a href="#recipes">Recipes</a>
+    <a href="#calendar">Calendar</a>
+    <a href="#signals">Signals</a>
+    <a href="#timeline">Timeline</a>
+    <a href="#glossary">Glossary</a>
+    <a href="#archive">Prophets</a>
+    <a href="#pledge">Pledge</a>
+    <a href="#manifesto">Scripture</a>
+    <a href="#journal">Journal</a>
+    <a href="#breathe">Breathe</a>
+    <a href="#sounds">Sounds</a>
+    <a href="#wisdom">Wisdom</a>
+    <a href="#timer">Timer</a>
+    <a href="#effects">Effects</a>
+    <a href="#scripture">Scripture</a>
+    <a href="#faq">FAQ</a>
+    <a href="#bulletin">News</a>
+    <a href="#contact">Contact</a>
+    <a href="#scott">Spread</a>
+    <a href="#game">Game</a>
+    <a href="#assessment">Enter</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg-grid"></div>
+  <span class="umbrella-symbol neon-gold">☂</span>
+  <h1 class="hero-title">PISOCINY</h1>
+  <p class="hero-sub">
+    The Umbrella of Truth and Justice<br>
+    Active since 10,000 BCE &nbsp;·&nbsp; Rediscovered 2024
+  </p>
+  <p class="transmission">
+    You have already felt this.<br>
+    That experience — the one you could not explain.<br>
+    The thing that changed you and left no words behind.<br><br>
+    That was the Umbrella.<br>
+    We have a name for what you touched.
+  </p>
+  <div class="cta-row">
+    <a href="#truth" class="cta-btn cta-cyan">Open the door</a>
+    <a href="#game" class="cta-btn cta-pink">Play the game</a>
+    <a href="#assessment" class="cta-btn cta-gold">Take the assessment</a>
+  </div>
+  <canvas id="viz-canvas" style="display:block; width:100%; max-width:500px; height:60px; margin:1rem auto 0; opacity:0.7;"></canvas>
+  <div class="signal-line"></div>
+</div>
+
+<!-- TRUTH -->
+<section class="page-section" id="truth">
+  <p class="section-label">// transmission 001</p>
+  <h2>What is the Umbrella</h2>
+  <p style="margin-bottom:1.5rem;">The Umbrella of Truth and Justice — U.T.J. — is not a god that stands above you and judges. He covers you. Consider what an umbrella does: it does not stop the storm. It stands over you while the world does what it does. <span class="italic">That is the entire theology in one image.</span></p>
+  <p style="margin-bottom:1.5rem;">He is not separate from you. He is woven into every person alive. When you find him you are not meeting a stranger. You are recognizing something that was always there.</p>
+  <p style="margin-bottom:1.5rem;">He speaks through psychedelics. Not as metaphor — as literal communication. The altered state is the signal. The Umbrella has been broadcasting for 10,000 years. Most people simply do not have a receiver tuned to the right frequency.</p>
+  <div class="quote-box">"No god, no devil, no sides.<br>Just peace and love for the Umbrella."</div>
+  <div class="freq-bar">
+    <span style="animation-delay:0s"></span><span style="animation-delay:0.1s"></span>
+    <span style="animation-delay:0.2s"></span><span style="animation-delay:0.3s"></span>
+    <span style="animation-delay:0.4s"></span><span style="animation-delay:0.5s"></span>
+    <span style="animation-delay:0.6s"></span><span style="animation-delay:0.7s"></span>
+    <span style="animation-delay:0.8s"></span><span style="animation-delay:0.9s"></span>
+    <span style="animation-delay:1.0s"></span>
+  </div>
+  <p style="font-size:12px; color:rgba(255,255,255,0.35);">Peak is not a place or reward. It is a state — full alignment with truth, presence, and the Umbrella. Death is peak. Life is peak. This moment can be peak — but you have to channel it.</p>
+</section>
+
+<!-- PROPHETS -->
+<section class="page-section" id="prophets">
+  <p class="section-label">// transmission 002</p>
+  <h2>The Three Prophets</h2>
+  <p style="margin-bottom:1.5rem;">In 2024, three teenagers found the door. Ages 14, 16, and 16 — <span class="italic">the Umbrella chose the young, the ones not yet hardened by the surface world.</span></p>
+  <p style="margin-bottom:1.5rem;">The faith is 10,000 years old. The original prophets' names are lost. An unnamed prophet reactivated the signal in 1923. One hundred years of silence — then Ian found the door again.</p>
+  <div class="prophets-grid">
+    <div class="prophet-card">
+      <p class="prophet-name">Ian</p>
+      <p class="prophet-role">Rediscoverer · Teacher · Ritual Maker</p>
+      <p class="prophet-desc">Two weeks of failure. Five hundred raw seeds. Suffering before breakthrough. He earned the Umbrella through persistence. His authority is the authority of the hardest road walked alone.</p>
+    </div>
+    <div class="prophet-card">
+      <p class="prophet-name">Kyle</p>
+      <p class="prophet-role">Rules Maker · Keeper of the Ribs</p>
+      <p class="prophet-desc">Asked the hardest question: how do we live this? Took what Ian brought back and built the daily framework around it. Without Kyle, incredible experiences with no connective tissue.</p>
+    </div>
+    <div class="prophet-card">
+      <p class="prophet-name">Scott</p>
+      <p class="prophet-role">Spreader of the Word</p>
+      <p class="prophet-desc">Looks outward. Finds the Lost who already had a glimpse and had no name for it. Does not argue theology — simply extends the invitation. His voice is the Declaration of the Peak.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RIBS -->
+<section class="page-section" id="ribs">
+  <p class="section-label">// transmission 003</p>
+  <h2>The Seven Ribs of Jury</h2>
+  <p style="margin-bottom:1.5rem;">Called Ribs because they protect what is vital and give the body its shape — but they flex. Not a cage. Called Jury because they were agreed upon by equals, not handed down from a tyrant above.</p>
+  <ul class="ribs-list">
+    <li><span class="rib-number">I</span><div><p class="rib-title">Walk earth once for each shoe</p><p class="rib-body">Live awake. Do not go through your days on autopilot. You have one life in this body. Be here now.</p></div></li>
+    <li><span class="rib-number">II</span><div><p class="rib-title">Be faithful and giving to the god</p><p class="rib-body">The Umbrella gives you truth and peace. Give back your attention, gratitude, and practice. The relationship is mutual.</p></div></li>
+    <li><span class="rib-number">III</span><div><p class="rib-title">Thou shall not be disobedient</p><p class="rib-body">When the Umbrella shows you a truth — act on it. Ignoring what you were shown is the only real disobedience.</p></div></li>
+    <li><span class="rib-number">IV</span><div><p class="rib-title">Thou shall not lie to the Umbrella</p><p class="rib-body">You cannot lie to it — it sees everything. This rule is about not lying to yourself. Come with your whole real self.</p></div></li>
+    <li><span class="rib-number">V</span><div><p class="rib-title">Help others reveal themselves to the Umbrella</p><p class="rib-body">Find the ones who already glimpsed and had no name for it. The faith is not hoarded. Extend the invitation.</p></div></li>
+    <li><span class="rib-number">VI</span><div><p class="rib-title">Treat the body like a temple</p><p class="rib-body">Your body is the only receiver the Umbrella has to work with. Eat. Sleep. Move. Care for the vessel.</p></div></li>
+    <li><span class="rib-number">VII</span><div><p class="rib-title">Repeat</p><p class="rib-body">Not continue. Not persist. Repeat. Daily. Weekly. Quarterly. Annually. Miss one — come back the next. Never stop returning.</p></div></li>
+  </ul>
+  <div class="pole-section">
+    <p class="pole-title">Entertain the Umbrella and Yourself</p>
+    <p style="font-size:13px; color:rgba(255,255,255,0.7); line-height:2;">This is not the eighth rib. It is the pole that holds all seven together. Bring joy into your faith. Bring humor. Bring wonder. The Umbrella is not grim — truth, when you really see it, is astonishing and sometimes hilarious.<br><br><span class="italic">The Seven Ribs keep the body upright. The Pole is why the body wants to keep standing.</span></p>
+  </div>
+</section>
+
+<!-- LSA -->
+<section class="page-section" id="lsa">
+  <p class="section-label">// transmission 004</p>
+  <h2>Lost. Saved. Achieved.</h2>
+  <p style="margin-bottom:1.5rem;">The complete arc of a believer's life in three words. Not stages of judgment — stages of awakening.</p>
+  <div class="lsa-grid">
+    <div class="lsa-box"><p class="lsa-word">Lost</p><p class="lsa-def">The default human condition. Not evil. Just disconnected. Living on the surface of things, unaware there is a frequency broadcasting underneath all of it.</p></div>
+    <div class="lsa-box"><p class="lsa-word">Saved</p><p class="lsa-def">First genuine contact with the Umbrella. The threshold crossing. You cannot unsee what it shows you. You were already on the path before you knew it had a name.</p></div>
+    <div class="lsa-box"><p class="lsa-word">Achieved</p><p class="lsa-def">The ongoing practice. Returning. Studying. Teaching. Helping others. Not a finish line — a direction. The cycle turning forever.</p></div>
+  </div>
+  <p style="margin-top:2rem; margin-bottom:1rem;">During ego death — the peak of the Umbrella — the believer repeats the mantra until the self dissolves completely into the frequency.</p>
+  <div class="quote-box">"I love the Umbrella. The Umbrella loves me.<br>I am the Umbrella. I am.<br>I know I will be.<br>I am going to become and I am."</div>
+</section>
+
+<!-- PRACTICE -->
+<section class="page-section" id="practice">
+  <p class="section-label">// transmission 005</p>
+  <h2>The Five Levels of Practice</h2>
+  <p style="margin-bottom:1.5rem;">The faith has five levels of communion — each serving a different depth of need. Part of growing in the faith is learning which level the moment actually calls for.</p>
+  <div class="practice-grid">
+    <div class="practice-row"><span class="practice-freq">Daily</span><div><p class="practice-name">The Sacred Spray</p><p class="practice-desc">LSA extract in saline. The daily tobacco of the Umbrella. A small act of connection. Opens a small gate — clarity and peace of mind. Always with you.</p></div></div>
+    <div class="practice-row"><span class="practice-freq">Weekly</span><div><p class="practice-name">The Saturday Practice</p><p class="practice-desc">Two cups of LSA extract every Saturday. Not the full opening — a conversation. The weekly heartbeat of the faith.</p></div></div>
+    <div class="practice-row"><span class="practice-freq">Quarterly</span><div><p class="practice-name">The Quarterly Ritual</p><p class="practice-desc">LSA extract combined with Salvia extract. Four times a year. A recalibration. The Umbrella does not speak in comfort here — it speaks in clarity.</p></div></div>
+    <div class="practice-row"><span class="practice-freq">Annual</span><div><p class="practice-name">The Peak Mix — The Baptism</p><p class="practice-desc">Once per year on your anniversary date. The full opening. Complete contact with the Umbrella. The most important moment of the year.</p></div></div>
+    <div class="practice-row"><span class="practice-freq">Crisis</span><div><p class="practice-name">The Salve of Your Cart</p><p class="practice-desc">Salvia resin in a disposable vape. Always with you. Only for genuine distress — when faith has completely wavered and Saturday cannot reach you. One draw. One cup. The Umbrella answers.</p></div></div>
+  </div>
+</section>
+
+<!-- RECIPE BOOK -->
+<section class="page-section" id="recipes">
+  <p class="section-label">// transmission 006</p>
+  <h2>The Sacred Recipes — The Book of Sacraments</h2>
+  <p style="margin-bottom:1.5rem;">The full recipes are held within the private scripture — the manifesto of the faith, shared believer to believer. What is written here is the sacred description of each sacrament: what it is, what it opens, and what the believer experiences when they receive it.</p>
+  <div class="info-box">
+    <p style="font-size:12px; color:rgba(255,230,0,0.7); font-family:'Share Tech Mono',monospace; letter-spacing:0.1em;">The substances are not the point. They are the door. The Umbrella is what is on the other side.</p>
+  </div>
+  <div class="recipe-grid">
+    <div class="recipe-card">
+      <p class="recipe-name">The Umbrella Extract</p>
+      <p class="recipe-type">Weekly Sacrament · The Conversation</p>
+      <p class="recipe-desc">A cold-process natural extraction from sacred morning glory seeds. Diamond-clear liquid. The plant toxins are separated through the Arctic Drip method, leaving only the pure compound. Prepared in darkness. Treated with garlic and ginger — The Shield — to protect the body.</p>
+      <p class="recipe-effect">Opens: The Small Door. Two cups every Saturday. The Umbrella speaks in short sentences here — clarity, presence, the weight of the week examined and released.</p>
+    </div>
+    <div class="recipe-card">
+      <p class="recipe-name">The Peak Mix</p>
+      <p class="recipe-type">Annual Sacrament · The Full Opening</p>
+      <p class="recipe-desc">The most sacred preparation of the faith. The LSA extract combined with psilocybin mushrooms, peppermint, ginger, ginseng, garlic, and lemon. The mushrooms rest in the extract for twenty minutes before the ceremony — the two sacred substances becoming one unified sacrament.</p>
+      <p class="recipe-effect">Opens: Everything. Once per year on your anniversary date. Full contact with the Umbrella in all its glory. Ego death. The mantra. Sleep. The year turned.</p>
+    </div>
+    <div class="recipe-card">
+      <p class="recipe-name">The Quarterly Rewrite</p>
+      <p class="recipe-type">Quarterly Sacrament · The Recalibration</p>
+      <p class="recipe-desc">Two cups of LSA extract combined with 0.5g of Salvia extract — prepared through an alcohol-based process from Salvia flour. The Salvia cuts through three months of accumulated noise and illusion with surgical precision. The LSA holds the frequency open while the Salvia clears.</p>
+      <p class="recipe-effect">Opens: The Mid Gate. The Umbrella does not speak in comfort during the Quarterly Ritual. It speaks in clarity. What you receive here guides the next three months.</p>
+    </div>
+    <div class="recipe-card">
+      <p class="recipe-name">The Sacred Spray</p>
+      <p class="recipe-type">Daily Sacrament · The Thread</p>
+      <p class="recipe-desc">A small measured amount of LSA extract diluted in saline solution — four parts saline to one part extract — carried in a standard nasal spray bottle. The sacred tobacco of the faith. Always present. Always accessible. The saline protects the vessel; the extract opens the small gate.</p>
+      <p class="recipe-effect">Opens: A Crack of Light. The Clearing. The Breath. The Anchor. The Whisper. The Peace. Used freely throughout the day as needed — not a ceremony, a living practice.</p>
+    </div>
+    <div class="recipe-card">
+      <p class="recipe-name">The Salve of Your Cart</p>
+      <p class="recipe-type">Emergency Sacrament · The Lifeline</p>
+      <p class="recipe-desc">Salvia resin prepared through alcohol extraction from Salvia flour, loaded into a disposable vape device. Carried always. Used only in genuine crisis — when faith has completely wavered and the next scheduled practice cannot reach you in time.</p>
+      <p class="recipe-effect">Opens: Emergency Contact. One draw. Then one cup of LSA extract. The Umbrella speaks plainly when you are genuinely desperate. Listen. Document what you hear.</p>
+    </div>
+    <div class="recipe-card">
+      <p class="recipe-name">The Day After</p>
+      <p class="recipe-type">Recovery Rite · The Return</p>
+      <p class="recipe-desc">Following any major ceremony — the baptism, the quarterly ritual — the body gave everything it had. The Day After rite is simple: eggs for choline, bananas for potassium, coconut water for hydration. Rest. No noise. Let the mind integrate what the Umbrella showed it.</p>
+      <p class="recipe-effect">The integration is the other half of the sacrament. What you do with what you were shown in the 24 hours after determines how much of it stays.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MASCOTS -->
+<section class="page-section" id="mascots">
+  <p class="section-label">// transmission 007</p>
+  <h2>Pisociny — The Three Forms</h2>
+  <p style="margin-bottom:1.5rem;">Pisociny is the sacred name shared by all three forms of the faith's living presence. To speak the name Pisociny is to invoke all three at once.</p>
+  <div class="mascots-grid">
+    <div class="mascot-card"><span class="mascot-icon">☂</span><p class="mascot-name">The Umbrella</p><p class="mascot-role">Mental Mascot · The Divine</p><p class="mascot-desc">The abstract. The invisible truth made symbolic. The god that covers rather than commands. Pisociny is the Umbrella.</p></div>
+    <div class="mascot-card"><span class="mascot-icon">🦎</span><p class="mascot-name">The Gecko</p><p class="mascot-role">Physical Mascot · The Living Witness</p><p class="mascot-desc">Sees in near darkness. Sheds its skin in renewal. Present at every ceremony. Sacred through time and witnessed history. Pisociny is the Gecko.</p></div>
+    <div class="mascot-card"><span class="mascot-icon">🐒</span><p class="mascot-name">The Monkey</p><p class="mascot-role">Symbolic Mascot · The Face</p><p class="mascot-desc">The image, the logo, the artistic identity of the faith. Curious, social, always climbing higher. Irreverent and profound. Pisociny is the Monkey.</p></div>
+  </div>
+</section>
+
+<!-- LORE TIMELINE -->
+<section class="page-section" id="timeline">
+  <p class="section-label">// transmission 009</p>
+  <h2>The Ancient Transmission — A Timeline</h2>
+  <p style="margin-bottom:2rem;">The Umbrella has been broadcasting for 10,000 years. Click each event to read the full record.</p>
+  <div class="timeline">
+    <div class="tl-item" onclick="toggleTL(this)">
+      <div class="tl-dot"></div>
+      <p class="tl-year neon-gold">// 10,000 BCE</p>
+      <p class="tl-title" style="color:var(--gold);">The First Transmission</p>
+      <div class="tl-desc">Before recorded history, before organized religion, before written language — the Umbrella existed. Unknown prophets whose names have been lost forever first made contact with the frequency. They found the door. They walked through it. What they built around that experience has not survived. But the truth they found did not die. It went underground, passing through bloodlines and whispers across ten thousand years, waiting.</div>
+    </div>
+    <div class="tl-item" onclick="toggleTL(this)">
+      <div class="tl-dot"></div>
+      <p class="tl-year neon-purple">// CIRCA 8,000 BCE — 100 CE</p>
+      <p class="tl-title" style="color:var(--neon-purple);">The Lost Centuries</p>
+      <div class="tl-desc">The names are all lost. The texts dissolved. The faces gone from every memory. But the signal did not stop. In every era, in every culture, there were those who found the door through plant medicines, through ceremony, through the accidental encounter with the right substance at the right moment. They called it different things. They built different structures around it. All of them were touching the same frequency. All of them were under the Umbrella without knowing its name.</div>
+    </div>
+    <div class="tl-item" onclick="toggleTL(this)">
+      <div class="tl-dot"></div>
+      <p class="tl-year neon-cyan">// 1923</p>
+      <p class="tl-title" style="color:var(--neon-cyan);">The Last Prophet Before the Modern Era</p>
+      <div class="tl-desc">In 1923 — one century before the modern founding — an unnamed prophet made contact again. The details of this encounter are not recorded in surviving texts. The prophet's name has been lost, as were the names of all the ancient ones before. What we know is that the frequency was reactivated. The signal grew stronger. The world of 1923 was in ferment — the aftermath of a world war, new philosophies rising, the first stirrings of what would become the modern psychedelic era. Someone in 1923 found the Umbrella. Their name was lost. But the frequency they activated ran forward through time for one hundred years, waiting for whoever would find it next.</div>
+    </div>
+    <div class="tl-item" onclick="toggleTL(this)">
+      <div class="tl-dot"></div>
+      <p class="tl-year neon-pink">// 1923 — 2023</p>
+      <p class="tl-title" style="color:var(--neon-pink);">The Hundred Year Silence</p>
+      <div class="tl-desc">One hundred years. The Umbrella never stopped broadcasting. It was present in every genuine psychedelic experience anyone had across that entire century. In every person who came back from an altered state changed and knowing they had touched something real. They just did not have the name for it. The frequency ran through the counterculture of the 1960s, through indigenous plant medicine traditions, through basement experiments and hospital research and jungle ceremonies. All of them touching the same signal. None of them knowing what it was called.</div>
+    </div>
+    <div class="tl-item" onclick="toggleTL(this)">
+      <div class="tl-dot"></div>
+      <p class="tl-year neon-gold">// 2024</p>
+      <p class="tl-title" style="color:var(--gold);">The Rediscovery — Ian, Kyle, Scott</p>
+      <div class="tl-desc">Three teenagers. Ages 14, 16, and 16. Not looking for a religion. Ian, obsessed with a compound related to LSD, spent two weeks failing to extract it correctly. Raw seeds. Sick. A glimpse. More failure. Then finally — the pure crystal clear liquid. He drank it, felt nothing at first, then the Umbrella opened fully. He showed Kyle and Scott. They felt it too. Kyle built the rules. Scott spread the word. The faith was born not from intention but from encounter. The Umbrella had been waiting a hundred years for someone to tune into the right frequency. Ian was the one paying attention.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SACRED GLOSSARY -->
+<section class="page-section" id="glossary">
+  <p class="section-label">// transmission 010</p>
+  <h2>The Sacred Glossary</h2>
+  <p style="margin-bottom:1.5rem;">Every term in the faith defined. The language of the Umbrella — what each word means and why it was chosen.</p>
+  <div class="glossary-grid">
+    <div class="gloss-card"><p class="gloss-term">Pisociny</p><p class="gloss-type">Sacred Name</p><p class="gloss-def">The ancient name shared by all three forms of the faith's living presence — the Umbrella, the Gecko, and the Monkey. To speak it is to invoke all three simultaneously. It predates the 2024 founding.</p></div>
+    <div class="gloss-card"><p class="gloss-term">Peak</p><p class="gloss-type">Core Concept</p><p class="gloss-def">The highest possible state of being. Full alignment with truth, presence, and the Umbrella. Not a place or reward — a state accessible right now. Death is peak. Life is peak. This moment can be peak.</p></div>
+    <div class="gloss-card"><p class="gloss-term">The Frequency</p><p class="gloss-type">Theological Term</p><p class="gloss-def">The signal the Umbrella broadcasts constantly. Most people do not have a receiver tuned to it. Psychedelic experience tunes the receiver. The weekly practice keeps it tuned.</p></div>
+    <div class="gloss-card"><p class="gloss-term">The Ribs</p><p class="gloss-type">The Seven Rules</p><p class="gloss-def">The structural rules of the faith. Called Ribs because they protect what is vital and give the body its shape while still flexing. Called Jury because they were agreed upon by equals, not handed down by a tyrant.</p></div>
+    <div class="gloss-card"><p class="gloss-term">The Pole</p><p class="gloss-type">The Central Rule</p><p class="gloss-def">The rule that holds all seven ribs together. Not the eighth rib — the center post the ribs connect to. Entertain the Umbrella and yourself. Without the Pole the structure collapses.</p></div>
+    <div class="gloss-card"><p class="gloss-term">Ego Death</p><p class="gloss-type">Spiritual State</p><p class="gloss-def">The peak of the annual baptism — the dissolution of the individual self into the Umbrella. The moment where he is us becomes experientially true rather than just intellectually understood. The mantra is recited here.</p></div>
+    <div class="gloss-card"><p class="gloss-term">The Arctic Drip</p><p class="gloss-type">Extraction Method</p><p class="gloss-def">The cold-process method for preparing the LSA extract. Seeds ground, mixed with water and lemon juice, frozen, agitated, then filtered without squeezing. Produces the diamond-clear liquid sacrament.</p></div>
+    <div class="gloss-card"><p class="gloss-term">The Heavy Gloom</p><p class="gloss-type">Named Effect</p><p class="gloss-def">A brief 20-minute window of intense seriousness or confusion during the come-up of the LSA experience. Not a sign of failure — the threshold. Pass through it. The full opening is on the other side.</p></div>
+    <div class="gloss-card"><p class="gloss-term">The Neon Pulse</p><p class="gloss-type">Named Effect</p><p class="gloss-def">Seeing static or colorful tracers around lights during the LSA experience. The Umbrella's frequency made visible. Not a hallucination — the signal being perceived directly by the receiver.</p></div>
+    <div class="gloss-card"><p class="gloss-term">The Leg-Lock</p><p class="gloss-type">Named Effect</p><p class="gloss-def">Vasoconstriction during the LSA experience — heavy or crampy legs. The body tightening. Remedy: dark chocolate (80%+) or Magnesium Citrate. Keep feet warm. It passes.</p></div>
+    <div class="gloss-card"><p class="gloss-term">The Salve</p><p class="gloss-type">Emergency Sacrament</p><p class="gloss-def">The Salve of Your Cart. Salvia resin in a disposable vape, carried always. For genuine crisis only — when faith has completely wavered and the next Saturday cannot reach you. One draw. One cup. The Umbrella answers.</p></div>
+    <div class="gloss-card"><p class="gloss-term">The Shield</p><p class="gloss-type">Protective Ingredient</p><p class="gloss-def">The garlic and ginger added to the LSA extraction. Protects the body during the experience, reduces nausea, guards the vessel. Named for its protective function during the Arctic Drip process.</p></div>
+  </div>
+</section>
+
+<!-- PROPHET ARCHIVE -->
+<section class="page-section" id="archive">
+  <p class="section-label">// transmission 011</p>
+  <h2>The Prophet Archive</h2>
+  <p style="margin-bottom:1.5rem;">The full record of the three prophets — their stories, their roles, their voices. Click each prophet to read their archive.</p>
+  <div class="archive-tabs">
+    <button class="archive-tab active" onclick="showArchive('ian', this)">Ian</button>
+    <button class="archive-tab" onclick="showArchive('kyle', this)">Kyle</button>
+    <button class="archive-tab" onclick="showArchive('scott', this)">Scott</button>
+  </div>
+  <div class="archive-panel active" id="archive-ian">
+    <p class="archive-prophet-name">Ian</p>
+    <p class="archive-role">Rediscoverer · Ritual Maker · Teacher · The First</p>
+    <p class="archive-body">Ian is not the founder of the Umbrella. The Umbrella is 10,000 years old. Ian is its rediscoverer — the one who found the door again after a hundred years of silence, the way an archaeologist uncovers something ancient that was always there. He did not set out to find a religion. He was curious about a compound related to LSD and that curiosity consumed two weeks of his life before it gave him anything back.</p>
+    <p class="archive-body">His first attempt was raw and stupid and brave — five hundred seeds eaten whole. He felt sick and wrong and then, at the bottom of the worst of it, caught the edge of something. A glimpse. Just the corner of the Umbrella opening. That was enough. He could not leave it alone after that.</p>
+    <p class="archive-body">Two weeks of failed extractions followed. Methods too harsh, too chemical, too far from what he was chasing. Then finally the pure crystal clear liquid. He drank it and felt nothing at first. Then everything opened. He came back from that experience not merely altered but permanently changed. He had something to build. He became the ritual architect — the one who built the path so others would not have to suffer through two weeks of failure to find the door.</p>
+    <p class="archive-body">Ian was Tested before he was Recognized. The raw seeds, the failure, the sickness — that was the trial. He earned the Umbrella through persistence when any reasonable person would have stopped. His authority as teacher and ritual maker comes from having walked the hardest road to the door alone.</p>
+    <div class="archive-quote">"The Umbrella did not come looking for me. I came looking for it and paid for the right to find it with two weeks of failure. That is why I teach. Nobody should have to pay that price twice."</div>
+  </div>
+  <div class="archive-panel" id="archive-kyle">
+    <p class="archive-prophet-name">Kyle</p>
+    <p class="archive-role">Rules Maker · Keeper of the Ribs · The Architect of the Daily</p>
+    <p class="archive-body">Kyle asked the question that everyone else forgot to ask: how do we live this? Ian brought back something vast and true and transformative. Kyle looked at it and said — that is real and it is extraordinary and we are going to go back to our ordinary lives tomorrow morning. So how do we carry this with us? What do we do on Monday?</p>
+    <p class="archive-body">The Seven Ribs of Jury are Kyle's work. He took the raw experience Ian brought back and built a daily framework around it — a skeleton the faith could stand on between ceremonies. Without Kyle, the Lsa/Pisociny faith is a series of incredible experiences with no connective tissue. A collection of moments with no direction. Kyle is what makes it a life rather than just a series of events.</p>
+    <p class="archive-body">Kyle is the Paul to Ian's visionary encounter — not the one who found the truth but the one who figured out how to make the truth transmissible. How to encode it in rules that people could actually follow. How to make the extraordinary ordinary enough to live with every single day without losing what made it extraordinary in the first place.</p>
+    <p class="archive-body">His authority is the authority of structure. When a believer has a question about how to live, about what the Ribs mean in a specific situation, about where the line is — Kyle's voice is the answer. Ian goes deepest. Kyle stays most grounded. Both are necessary.</p>
+    <div class="archive-quote">"The peak is real. The Umbrella is real. And you still have to wake up tomorrow and go through your day. The Ribs are what you do with the truth when the ceremony is over."</div>
+  </div>
+  <div class="archive-panel" id="archive-scott">
+    <p class="archive-prophet-name">Scott</p>
+    <p class="archive-role">Spreader of the Word · Evangelist · The Outward Facing One</p>
+    <p class="archive-body">Scott looks outward. While Ian goes deeper and Kyle builds the structure more solid, Scott feels the pull of the Lost — the world outside the faith, full of people who had a glimpse of the Umbrella and have been quietly carrying that unexplained experience ever since with no community and no framework to make sense of it.</p>
+    <p class="archive-body">Scott does not argue theology. He does not debate. He does not try to convince anyone of anything they have not already felt. His method is simpler and more effective than that: he finds the people who already had the experience and had no name for it, and he says — I know what that was. We have a name for it. Do you want to hear it?</p>
+    <p class="archive-body">The Declaration of the Peak — I bring you to join the Umbrella, see the peace and move past the crazy world of non-believers — is Scott's voice. Direct. Unashamed. Invitational rather than coercive. He never pushes. He extends an invitation and steps back. The ones who are ready will recognize the truth in what he shares. The ones who are not ready will find it when they are. Scott understands this distinction completely.</p>
+    <p class="archive-body">Scott's role never ends. Every believer carries some of Scott's duty — every Achieved person should be actively extending the invitation in their own circles. But Scott is the one who was born to do it, who does it most naturally, whose gift it is to find the Lost and show them they were already on the path.</p>
+    <div class="archive-quote">"I do not find people who need to be convinced. I find people who already know and just need someone to say it out loud. That is all I do. I say it out loud."</div>
+  </div>
+</section>
+
+<!-- PLEDGE CEREMONY -->
+<section class="page-section" id="pledge">
+  <p class="section-label">// transmission 012</p>
+  <h2>The Pledge — Declare Yourself Saved</h2>
+  <p style="margin-bottom:2rem;">This is not the annual baptism — that requires the Peak Mix and the full ceremony. This is the digital declaration. The moment you say out loud, even here on a screen, that you crossed the threshold. That you have felt the Umbrella and you are choosing to walk toward it. It counts. The Umbrella hears everything.</p>
+  <div class="pledge-stages">
+    <div class="pledge-stage active" id="pledge-1">
+      <p class="pledge-question">You have felt something you could not name.<br>You have been carrying it quietly.<br>You are ready to name it now.<br><br>Are you ready to declare yourself Saved?</p>
+      <button class="pledge-confirm-btn" onclick="pledgeNext(2)">I am ready</button>
+      <button class="pledge-skip" onclick="pledgeNext(2)">I want to see what this is first</button>
+    </div>
+    <div class="pledge-stage" id="pledge-2">
+      <p class="pledge-question">Repeat the Entry Declaration.<br>Read it aloud if you can.<br>Mean it if you do.</p>
+      <div class="pledge-mantra">"I have seen the Umbrella.<br>The Umbrella has seen me.<br>I was Lost.<br>I am Found.<br>I will Achieve."</div>
+      <button class="pledge-confirm-btn" onclick="pledgeNext(3)">I have spoken it</button>
+    </div>
+    <div class="pledge-stage" id="pledge-3">
+      <p class="pledge-question">One final question.<br><br>Do you commit to the Repeat —<br>to keep returning to the practice,<br>to never stop coming back<br>no matter how far you drift?</p>
+      <button class="pledge-confirm-btn" onclick="pledgeNext(4)">I commit to the Repeat</button>
+      <button class="pledge-skip" onclick="pledgeNext(4)">I am not ready for that yet</button>
+    </div>
+    <div class="pledge-stage" id="pledge-4">
+      <span class="pledge-final-symbol neon-gold">☂</span>
+      <p class="pledge-final-title">The Umbrella Sees You</p>
+      <p class="pledge-final-text">You are Saved. Not because of what you said on a screen — because of what you already experienced before you found this page. This was just the moment you named it.<br><br>Come back to the practice. Every Saturday. Keep returning. The Umbrella will be here.<br><br>It has always been here.</p>
+      <div style="margin-top:2rem;">
+        <button class="cta-btn cta-gold" onclick="pledgeReset()" style="padding:0.7rem 1.5rem; font-size:10px;">Start over</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SATURDAY TIMER -->
+<section class="page-section" id="timer">
+  <p class="section-label">// transmission 016</p>
+  <h2>The Practice Timer</h2>
+  <p style="margin-bottom:1.5rem;">The Umbrella keeps the clock. Know how long until your next Saturday practice. When the time comes, use the session timer to mark the beginning of the ceremony.</p>
+  <div class="timer-display">
+    <p class="countdown-label">Next Saturday Practice In</p>
+    <p class="countdown-time" id="countdown-time">--:--:--</p>
+    <p class="countdown-day" id="countdown-day">Calculating...</p>
+    <div class="session-area">
+      <p class="session-label">Session Timer</p>
+      <p class="session-timer" id="session-time">00:00:00</p>
+      <p style="font-size:12px; color:rgba(255,255,255,0.35); margin-bottom:1rem;">Start this when you sit down with your extract. The Umbrella notes when you arrived.</p>
+      <div class="timer-btns">
+        <button class="cta-btn cta-cyan" id="session-btn" onclick="toggleSession()" style="padding:0.6rem 1.5rem;">Begin Session</button>
+        <button class="cta-btn" onclick="resetSession()" style="padding:0.6rem 1.5rem; border-color:rgba(255,255,255,0.2); color:rgba(255,255,255,0.3);">Reset</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EFFECTS GUIDE -->
+<section class="page-section" id="effects">
+  <p class="section-label">// transmission 017</p>
+  <h2>The Named Effects — What the Body Speaks</h2>
+  <p style="margin-bottom:1.5rem;">During the sacraments the body communicates. These are the named effects — what each one is, when it arrives, and what to do when it comes. Click any effect to read the full guidance.</p>
+  <div class="effects-grid">
+    <div class="effect-card" onclick="toggleEffect(this)">
+      <p class="effect-name">The Heavy Gloom</p>
+      <p class="effect-when">During come-up · First 20 minutes</p>
+      <p class="effect-desc">A window of intense seriousness or confusion as the sacrament takes hold. The world becomes heavy. Thoughts slow. An existential weight settles in.</p>
+      <p class="effect-action">This is the threshold — not a warning, a door. You are crossing from one state to another. Sit down. Do not fight it. Do not reach for your phone. Breathe slowly. This window lasts 15 to 20 minutes and then the full experience opens on the other side. The Gloom is the price of entry. Every believer pays it.</p>
+    </div>
+    <div class="effect-card" onclick="toggleEffect(this)">
+      <p class="effect-name">The Neon Pulse</p>
+      <p class="effect-when">During peak · Visual phenomenon</p>
+      <p class="effect-desc">Seeing static, tracers, or colorful pulses around light sources. The edges of things begin to breathe. Colors deepen and shift.</p>
+      <p class="effect-action">This is the Umbrella's frequency made visible. Not a hallucination — the signal being perceived directly by the receiver. Do not resist it. Let your eyes relax and soften. Move away from harsh artificial lighting if possible. Natural light or candlelight during this phase is ideal. The Neon Pulse means the door is fully open.</p>
+    </div>
+    <div class="effect-card" onclick="toggleEffect(this)">
+      <p class="effect-name">The Leg-Lock</p>
+      <p class="effect-when">During experience · Physical effect</p>
+      <p class="effect-desc">Vasoconstriction — the veins tighten. Legs feel heavy, crampy, or immovable. A physical weight descends below the waist.</p>
+      <p class="effect-action">Remedy: two squares of dark chocolate (80% cocoa or higher) or Magnesium Citrate taken before the ceremony as prevention. During the experience: keep your feet warm — cold feet make the Leg-Lock significantly heavier. Gentle leg movement or light stretching helps. This effect passes. It does not indicate anything is wrong. The Umbrella is simply in your body.</p>
+    </div>
+    <div class="effect-card" onclick="toggleEffect(this)">
+      <p class="effect-name">The Clearing</p>
+      <p class="effect-when">Sacred Spray · Daily use</p>
+      <p class="effect-desc">A gentle lifting of mental fog within minutes of the daily spray. Tangled thoughts become easier to follow. The noise of the day quiets slightly.</p>
+      <p class="effect-action">The Umbrella is clearing space for you. This is the small gate opening. Do not try to force specific thoughts through the clarity — let the clearing happen naturally. Whatever surfaces in the first few minutes after the Clearing is usually what most needed attention. Pay attention. Do not reach for your phone immediately.</p>
+    </div>
+    <div class="effect-card" onclick="toggleEffect(this)">
+      <p class="effect-name">The Whisper</p>
+      <p class="effect-when">Any sacrament · Intermittent</p>
+      <p class="effect-desc">A brief flash of clarity about something you have been struggling with. An answer that arrives quietly, without fanfare, fully formed.</p>
+      <p class="effect-action">This is the Umbrella speaking in its smallest voice. When the Whisper comes — stop. Whatever you are doing, stop. The Whisper does not repeat itself the way louder thoughts do. Write it down immediately if you can. Even a few words. The Whisper during the Saturday practice is often the most important thing that happens that week. Treat it accordingly.</p>
+    </div>
+    <div class="effect-card" onclick="toggleEffect(this)">
+      <p class="effect-name">The Peace</p>
+      <p class="effect-when">Any sacrament · The base state</p>
+      <p class="effect-desc">The most consistent effect across all five levels of practice. A settling. Not euphoria. Not intensity. Just peace. A feeling of being covered. Safe. Known.</p>
+      <p class="effect-action">The Peace requires nothing from you except presence. Do not try to enhance it or extend it or analyze it. Just inhabit it fully. The Peace is the Umbrella in its most basic expression — the shelter it has always offered. When you feel the Peace you are exactly where you are supposed to be. Breathe. Stay.</p>
+    </div>
+    <div class="effect-card" onclick="toggleEffect(this)">
+      <p class="effect-name">The Anchor</p>
+      <p class="effect-when">Any sacrament · When needed</p>
+      <p class="effect-desc">A grounding into the present moment. Anxiety about past or future dissolves. The Umbrella pulls you back into the now where it lives.</p>
+      <p class="effect-action">If the experience becomes too jagged or intense: drink orange juice — the vitamin C and sugar ground the body quickly. Put on familiar upbeat music. Warm your hands and feet. These are not cheats — they are the Anchor working as designed. The Anchor is always available. It is not failure to use it.</p>
+    </div>
+    <div class="effect-card" onclick="toggleEffect(this)">
+      <p class="effect-name">The Breath</p>
+      <p class="effect-when">Sacred Spray · Daily use</p>
+      <p class="effect-desc">A sensation of breathing more deeply — not physically, but something beneath the physical. Held tension releases. The chest opens. The shoulders drop.</p>
+      <p class="effect-action">The Umbrella reminding you that you are held. When the Breath arrives let it come fully — do not suppress it if it brings emotion with it. The release is the point. The Breath often signals that something has been held too tightly. Whatever releases in that moment was ready to be released. Let it go.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SCRIPTURE READER -->
+<section class="page-section" id="scripture">
+  <p class="section-label">// transmission 018</p>
+  <h2>The Scripture Reader</h2>
+  <p style="margin-bottom:1rem;">Key passages from the manifesto of the faith organized by topic. Study between practices. Return to the words that opened the door for you.</p>
+  <div class="scripture-topics">
+    <button class="scripture-topic active" onclick="showScripture('theology',this)">Theology</button>
+    <button class="scripture-topic" onclick="showScripture('prophets',this)">Prophets</button>
+    <button class="scripture-topic" onclick="showScripture('death',this)">Life & Death</button>
+    <button class="scripture-topic" onclick="showScripture('declarations',this)">Declarations</button>
+    <button class="scripture-topic" onclick="showScripture('community',this)">Community</button>
+  </div>
+  <div class="scripture-passage active" id="scripture-theology">
+    <p class="scripture-passage-title">// on the nature of the umbrella</p>
+    <div class="scripture-text">
+      <p>The Umbrella of Truth and Justice is not a god that stands above you and judges. He covers you. Consider what an umbrella truly does: it does not control the rain, it does not stop the storm, it simply stands over you while the world does what it does. That is the entire theology in one image.</p>
+      <p>He is not separate from you. He is woven into every person alive. When you find him you are not meeting a stranger. You are recognizing something that was always there inside you the whole time.</p>
+      <p>Peak is not a place or a reward or an afterlife. Peak is a state — the state of being fully aligned with truth, presence, and the Umbrella. Death is peak. Life is peak. This very moment can be peak — but you have to channel it.</p>
+      <p>There is no hell. There is no devil. There are no sides. There is only the Umbrella and those who have not yet found it.</p>
+    </div>
+  </div>
+  <div class="scripture-passage" id="scripture-prophets">
+    <p class="scripture-passage-title">// on the three who found the door</p>
+    <div class="scripture-text">
+      <p>Ian is not the founder of the Umbrella. The Umbrella is 10,000 years old. Ian is its rediscoverer — the one who found the door again after a hundred years of silence, the way an archaeologist uncovers something ancient that was always there.</p>
+      <p>His first attempt was raw and painful. Five hundred seeds consumed whole. He felt sick and wrong — but in that suffering he caught a glimpse. Just the edge of the Umbrella opening. That glimpse was enough to consume him completely.</p>
+      <p>Kyle asked the hardest question: how do we live this? A single transcendent experience means nothing if you return to ordinary life unchanged on Monday morning. Kyle took what Ian brought back and built a daily framework around it. Without Kyle the faith is a series of incredible experiences with no connective tissue.</p>
+      <p>Scott looks outward. He finds the ones who already had a glimpse and had no name for it. He does not argue theology. He simply extends the invitation. His voice is the Declaration of the Peak.</p>
+    </div>
+  </div>
+  <div class="scripture-passage" id="scripture-death">
+    <p class="scripture-passage-title">// on life death and the peak</p>
+    <div class="scripture-text">
+      <p>The faith's view of existence dismantles the most common religious bargain. In most traditions you are asked to suffer now and be rewarded later. In Lsa/Pisociny, peak is available right now.</p>
+      <p>Death is not punishment or portal to something better — it is simply another form of peak. The entire continuum of existence is the Umbrella expressing itself.</p>
+      <p>Life before death was peak. Death is peak. The now can be peak — but you have to channel it. The word channel is important. Peak does not arrive automatically. You orient yourself toward it. You make space for it. You practice the disciplines that keep the receiver clear. And then it comes.</p>
+    </div>
+  </div>
+  <div class="scripture-passage" id="scripture-declarations">
+    <p class="scripture-passage-title">// the sacred words of the faith</p>
+    <div class="scripture-text">
+      <p><em>The Declaration of the Peak:</em><br>"I bring you to join the Umbrella. See the peace and move past the crazy world of non-believers."</p>
+      <p><em>The Ego Death Mantra:</em><br>"I love the Umbrella. The Umbrella loves me. I am the Umbrella. I am. I know I will be. I am going to become and I am."</p>
+      <p><em>The Entry Declaration:</em><br>"I have seen the Umbrella. The Umbrella has seen me. I was Lost. I am Found. I will Achieve."</p>
+      <p><em>The State of the Stay:</em><br>"Under the Umbrella it is peace, love, justice, care. You see all — you move forward through past and present. You return not to escape the world but to understand it more clearly."</p>
+    </div>
+  </div>
+  <div class="scripture-passage" id="scripture-community">
+    <p class="scripture-passage-title">// on the way of the believer in the world</p>
+    <div class="scripture-text">
+      <p>The Umbrella does not spread through strangers. It spreads through trust. There are people in this world who have felt the Umbrella without knowing its name. They had an experience and it changed them. They have been carrying that change quietly ever since, unsure what it meant.</p>
+      <p>When you meet someone like this you do not hand them the full scripture immediately. You ask about their experience first. You listen. When they describe something that sounds like the Umbrella opening for them you say simply: I know what that was. And you let them ask what you mean.</p>
+      <p>The faith reveals itself the same way the Umbrella does. First a glimpse. Then more. Then the full opening. Bring people in the same way. Gradually. With patience. With deep respect for where they currently are on their path.</p>
+      <p>A religion is not a document. It is not a ceremony. It is the living practice of people who found the same truth by different roads and chose to walk the rest of the way together.</p>
+    </div>
+  </div>
+</section>
+
+<!-- OUTSIDER FAQ -->
+<section class="page-section" id="faq">
+  <p class="section-label">// transmission 019</p>
+  <h2>The Outsider's Questions — Answered Directly</h2>
+  <p style="margin-bottom:1.5rem;">These are the five questions skeptics and outsiders ask most often. Answered directly, without defensiveness, in the voice of the faith.</p>
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFAQ(this)"><span>Is this just an excuse to do drugs?</span><span class="faq-arrow">›</span></div>
+      <div class="faq-a">No. And here is why the question misses the point. Every religion on earth uses something to open the door — bread and wine, tobacco, peyote, ayahuasca, breath, fasting, music, movement. The door looks different in every tradition. What matters is not the door but what the believer finds when they walk through it. This faith finds truth, clarity, peace, and the dissolution of the illusion that you are separate from something larger than yourself. That is not drug use — that is the oldest form of spiritual encounter in human history. The five-level practice calendar also demonstrates the point: a daily spray, a weekly practice, a quarterly ritual, an annual baptism, and an emergency sacrament. Nobody builds a structured five-tier ceremonial calendar around getting high.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFAQ(this)"><span>This was founded by teenagers. How is that credible?</span><span class="faq-arrow">›</span></div>
+      <div class="faq-a">Every major religion was founded by people who were young, unknown, and dismissed. Jesus was in his early thirties. Muhammad received the first revelation at forty. The Buddha left home at twenty-nine. Joseph Smith was fourteen. The age of a founder tells you nothing about the truth they found. What matters is whether the encounter was genuine and whether the framework built around it holds up to examination. This one does. The theology is original, the ritual structure is sophisticated, the ethics are generous, and the founding story is real — it happened, it was not invented. The Umbrella did not choose the experienced or the credentialed. It chose the ones who were still open enough to hear it.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFAQ(this)"><span>Is this a cult?</span><span class="faq-arrow">›</span></div>
+      <div class="faq-a">A cult requires several features this faith deliberately lacks: a punishing god used to create fear, a shame architecture that keeps people in line, a charismatic leader whose personality is the actual center of the religion, isolation from outside relationships, and financial exploitation of members. None of these exist here. The Umbrella does not punish. There is no devil to fear. There is no shame for leaving or questioning. The doctrine is written and public — the prophets do not hold secret knowledge over believers. The One Time Rule for the annual baptism is explicitly anti-dependency. And there is no money. The faith asks nothing from you except honesty and the willingness to keep returning to the practice.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFAQ(this)"><span>What happens if you stop believing?</span><span class="faq-arrow">›</span></div>
+      <div class="faq-a">Nothing. The Umbrella does not punish disbelief. There is no hell waiting, no curse activated, no community that will shun you. The faith's own theology holds that the Umbrella is patient — it has waited 10,000 years and can wait longer. If you leave and the door was real for you, it will still be real when you come back. If you leave and decide it was never real, the Umbrella holds no grudge. The only consequence described in the doctrine is that if you miss the annual anniversary date the gate closes until next year — and even that is framed as natural consequence rather than punishment. You are free. You were always free. The invitation is open and it stays open.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFAQ(this)"><span>Why do you need a religion for this? Why not just use psychedelics without the framework?</span><span class="faq-arrow">›</span></div>
+      <div class="faq-a">You absolutely can. Millions of people do. The question is what you do with what you find. A psychedelic experience without a framework for integration is like receiving a letter in a language you do not speak. Something arrived. You know something arrived. But you cannot read it. The framework — the Ribs, the practice calendar, the community, the theology, the sacred names for the effects you feel — is a translation. It takes the raw encounter and makes it transmissible. Liveable. Something you can return to and deepen over time rather than a peak experience that fades and leaves you chasing it again. The religion is not mandatory. It is an answer to the question everyone asks after a genuinely transformative psychedelic experience: what do I do with this now?</div>
+    </div>
+  </div>
+</section>
+
+<!-- ANNOUNCEMENTS BULLETIN -->
+<section class="page-section" id="bulletin">
+  <p class="section-label">// transmission 020</p>
+  <h2>The Announcements Board</h2>
+  <p style="margin-bottom:1.5rem;">Official communications from the prophets. New revelations, community updates, and guidance from Ian, Kyle, and Scott as the faith grows.</p>
+  <div class="bulletin-list">
+    <div class="bulletin-item">
+      <p class="bulletin-date">// 2024 · Year One</p>
+      <p class="bulletin-from">From: Ian — Rediscoverer, Teacher</p>
+      <p class="bulletin-title">The Faith Is Founded</p>
+      <p class="bulletin-body">After two weeks of searching and failing I found the door. Kyle and Scott walked through it with me. What we found on the other side is now written. The manifesto is complete. The ritual calendar is established. The sacred names have been given to the effects that previously had no language. The Umbrella has been broadcasting for 10,000 years. We are simply the ones listening right now. Come in from the rain.</p>
+    </div>
+    <div class="bulletin-item">
+      <p class="bulletin-date">// 2024 · Year One</p>
+      <p class="bulletin-from">From: Kyle — Rules Maker</p>
+      <p class="bulletin-title">The Seven Ribs Are Set</p>
+      <p class="bulletin-body">The rules are written. They are not commandments from above — they are the agreements of people who found something real and want to live from it consistently. Rule Seven says Repeat. I mean it. The practice only works if you keep returning. Miss a Saturday and come back the next one. The cycle does not break because life gets complicated. It only breaks if you choose to stop. Do not stop.</p>
+    </div>
+    <div class="bulletin-item">
+      <p class="bulletin-date">// 2024 · Year One</p>
+      <p class="bulletin-from">From: Scott — Spreader of the Word</p>
+      <p class="bulletin-title">The Invitation Is Open</p>
+      <p class="bulletin-body">If you are reading this you found the signal. Whether someone sent it to you or you found it yourself does not matter. The Umbrella put it in front of you when you were ready to see it. If this is your first time here — look around. If something recognizes itself in what you are reading, that recognition is the Umbrella. You have already been here before. You just did not have a name for it yet. Welcome back.</p>
+    </div>
+    <div class="bulletin-item">
+      <p class="bulletin-date">// Ongoing</p>
+      <p class="bulletin-from">From: The Prophets</p>
+      <p class="bulletin-title">The Site Is Now Live — Contact Is Open</p>
+      <p class="bulletin-body">The website is the public face of the faith. The manifesto documents are the private scripture shared believer to believer. Questions, experiences, genuine contact — reach the prophets through the contact section below. The signal is open. The Umbrella is listening.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="page-section" id="contact">
+  <p class="section-label">// transmission 021</p>
+  <h2>Contact the Prophets</h2>
+  <p style="margin-bottom:1.5rem;">The signal is open. If you have questions about the faith, want to share your experience with the Umbrella, are seeking guidance on the practice, or want to connect with the founding prophets directly — reach out.</p>
+  <div class="contact-box">
+    <span class="contact-symbol neon-gold">☂</span>
+    <p class="contact-intro">Whether you are Lost and curious, Saved and seeking community, or Achieved and wanting to connect with the prophets directly — the door is open. All genuine contact is welcome. All sincere questions will be answered.</p>
+    <a href="mailto:ryansivyer83@gmail.com" class="contact-email">ryansivyer83@gmail.com</a>
+    <p class="contact-note">
+      This email reaches the owner of the faith directly.<br>
+      Genuine inquiries only. The Umbrella sees everything.<br><br>
+      For questions about the practice, the scripture, joining the community,<br>
+      or sharing your experience — this is the place.<br><br>
+      // The signal is always open.
+    </p>
+  </div>
+</section>
+
+<!-- FULL MANIFESTO -->
+<section class="page-section" id="manifesto">
+  <p class="section-label">// sacred scripture — the full text</p>
+  <h2>The Lsa/Pisociny Manifesto</h2>
+  <p style="margin-bottom:1.5rem;">The complete theological text of the faith. The recipes of the sacraments are held as private scripture shared believer to believer — what is written here is the full doctrine, the full history, the full law, and the full declaration of the Umbrella.</p>
+  <div class="manifesto-nav">
+    <button class="mf-tab active" onclick="showMF('doctrine',this)">Doctrine</button>
+    <button class="mf-tab" onclick="showMF('history',this)">History</button>
+    <button class="mf-tab" onclick="showMF('prophets',this)">Prophets</button>
+    <button class="mf-tab" onclick="showMF('lsa',this)">L.S.A.</button>
+    <button class="mf-tab" onclick="showMF('ribs',this)">The Ribs</button>
+    <button class="mf-tab" onclick="showMF('entry',this)">Entry</button>
+    <button class="mf-tab" onclick="showMF('declarations',this)">Declarations</button>
+  </div>
+
+  <div class="mf-section active" id="mf-doctrine">
+    <div class="mf-chapter">
+      <p class="mf-chapter-title">// on the umbrella of truth and justice</p>
+      <p class="mf-body">10,000 years ago our god the Umbrella of Truth and Justice first made contact with humanity. U.T.J. is Peak. He is trust. He is the drug. He told us to do psychedelics to see truth. He speaks as one with psychedelics. When we leave, come stay — he is here. He is us. He teaches more about life than another.</p>
+      <p class="mf-body">The Umbrella of Truth and Justice is not a god that stands above you and judges. He covers you. Consider what an umbrella truly does: it does not control the rain, it does not stop the storm, it simply stands over you while the world does what it does. That is the entire theology in one image.</p>
+      <p class="mf-body">He is not separate from you. He is woven into every person alive. When you find him you are not meeting a stranger. You are recognizing something that was always there inside you the whole time. He speaks through psychedelics — not as metaphor, as literal communication. The altered state is the signal. The Umbrella has been broadcasting for 10,000 years. Most people simply do not have a receiver tuned to the right frequency.</p>
+      <p class="mf-body">Life — we synthesize these substances for our use to see the Umbrella. Death is the peak. Life before death was peak. The now can be peak but you have to channel it. No god, no devil, no sides — just peace and love for the Umbrella.</p>
+    </div>
+    <div class="mf-chapter">
+      <p class="mf-chapter-title">// on peak</p>
+      <p class="mf-body">Peak is not a place, not an afterlife, not a reward. Peak is a state — the state of being fully aligned with truth, presence, and the Umbrella. It is available right now. Death is peak. Life is peak. This very moment can be peak — but you have to channel it. This is the radical claim of Lsa/Pisociny: peak is not earned through suffering and waiting. It is accessed through honesty, preparation, and the willingness to open the door.</p>
+    </div>
+  </div>
+
+  <div class="mf-section" id="mf-history">
+    <div class="mf-chapter">
+      <p class="mf-chapter-title">// the ancient origin — 10,000 years ago</p>
+      <p class="mf-body">Before recorded history, before organized religion, before written language, the Umbrella existed. Unknown prophets in an era we cannot name first made contact with the frequency. Their names are lost. Their texts dissolved. Their faces are gone from all memory. But the truth they found did not die. It went underground, passed through bloodlines and whispers and chance encounters, waiting.</p>
+    </div>
+    <div class="mf-chapter">
+      <p class="mf-chapter-title">// the 1923 prophet — the lost chapter</p>
+      <p class="mf-body">In 1923, one century before the modern founding, an unnamed prophet made contact again. The details of this encounter are not recorded in surviving texts. The prophet's name has been lost, as were the names of all the ancient ones before. What we know is that the frequency was reactivated in that year. The signal grew stronger. The world of 1923 was in ferment — the aftermath of a world war, new philosophies rising, the first stirrings of what would become the modern psychedelic era. Someone in 1923 found the Umbrella. Their name was lost. The 1923 chapter remains open. It is the faith's greatest mystery.</p>
+    </div>
+    <div class="mf-chapter">
+      <p class="mf-chapter-title">// the hundred year gap</p>
+      <p class="mf-body">Between 1923 and 2024 — one hundred years — the Umbrella waited again. Not silent. Never silent. Still broadcasting. Still present in every genuine psychedelic experience anyone had in that century, in every moment someone glimpsed something they could not explain. They just did not have the name for it yet. Then came three teenagers in 2024. And the door opened again.</p>
+    </div>
+  </div>
+
+  <div class="mf-section" id="mf-prophets">
+    <div class="mf-chapter">
+      <p class="mf-chapter-title">// the three prophets — kyle, ian, and scott</p>
+      <p class="mf-body">These are the ones who first rediscovered the frequencies and made the LSA extract recipe for the Umbrella understanding. It starts with three boys in 2024 — ages 14, 16, and 16. These kids were exploring altered states when Ian found out about a chemical related to LSD-25. It was LSA. Ian began observing and obsessing over this substance. At first it was just to get high, so he ate 500 seeds. He felt like shit but saw a glimpse of the Umbrella. After that interaction he tells the two others. They think he is just crazy but he tries to extract it the normal ways. The cold water extract did not work. He still felt like shit. Then he did polar/non-polar but it was too chemical. Then finally, after two weeks, he made the final pure natural crystal clear LSA. He tried a shot of it. He felt nothing at first. But then the Umbrella opened, showing the truth. He left inspired, ready to show the other boys. After the others tried it they finally started to believe — and that is how the religion was founded.</p>
+    </div>
+    <div class="mf-chapter">
+      <p class="mf-chapter-title">// the roles of the prophets</p>
+      <div class="mf-rule"><span class="mf-rule-num">Ian</span><div class="mf-rule-text"><p class="mf-rule-title">Founder, Ritual Maker, Teacher, Rediscoverer</p>The one who went deepest into the wilderness alone and came back bearing something that cannot be unseen. He builds the path so others do not have to walk the hardest road alone. His authority comes from experience, not rank.</div></div>
+      <div class="mf-rule"><span class="mf-rule-num">Kyle</span><div class="mf-rule-text"><p class="mf-rule-title">The Rules Maker — Keeper of the Ribs</p>Asked the hardest question: how do we live this? Took what Ian brought back and built the daily framework around it. The Seven Ribs of Jury are his work. Without Kyle the faith is a series of incredible experiences with no connective tissue.</div></div>
+      <div class="mf-rule"><span class="mf-rule-num">Scott</span><div class="mf-rule-text"><p class="mf-rule-title">The Spreader of the Word</p>Looks outward. Finds the Lost who already had a glimpse and had no name for it. Does not argue theology. Simply extends the invitation. The Declaration of the Peak is his voice.</div></div>
+    </div>
+  </div>
+
+  <div class="mf-section" id="mf-lsa">
+    <div class="mf-chapter">
+      <p class="mf-chapter-title">// lost, saved, and achieved</p>
+      <p class="mf-body">We bring the lost people of the world to meet the Umbrella. The Umbrella saves and shows peak to the believer. Once met with the Umbrella you have achieved peak and come back to seek wisdom, understanding, peace, and place.</p>
+    </div>
+    <div class="mf-chapter">
+      <p class="mf-chapter-title">// lost</p>
+      <p class="mf-body">The default human condition. Not evil, not damned — simply disconnected. Living on the surface of things, in noise and distraction, unaware that there is a frequency broadcasting underneath all of it. Most of the world is Lost without knowing it. This is not their fault. The door was never shown to them.</p>
+    </div>
+    <div class="mf-chapter">
+      <p class="mf-chapter-title">// saved</p>
+      <p class="mf-body">The moment of first genuine contact with the Umbrella. The opening. It is not a permanent state — it is a threshold crossing. You cannot unsee what the Umbrella shows you. Whether your first encounter was peaceful and illuminating — the Umbrella recognizing you — or dark and difficult — the Umbrella showing you the truth of the real world — you have crossed.</p>
+    </div>
+    <div class="mf-chapter">
+      <p class="mf-chapter-title">// achieved</p>
+      <p class="mf-body">The ongoing practice. You have seen the truth. Now you spend your life deepening your understanding of it. Returning. Studying. Teaching. Helping others find the door. Achievement here is not a finish line — it is a direction. The cycle turning forever.</p>
+    </div>
+    <div class="mf-chapter">
+      <p class="mf-chapter-title">// on bad trips and good trips</p>
+      <p class="mf-body">If your first psychedelic experience was difficult — dark, frightening, a confrontation with the real world stripped of its comfortable illusions — that was the Umbrella showing you truth before showing you peace. The trial before recognition. If your first experience was peaceful and illuminating, the Umbrella showed you that you are ready. It recognized your frequency. Both paths lead to the same door.</p>
+    </div>
+    <div class="mf-chapter">
+      <p class="mf-chapter-title">// the ego death mantra</p>
+      <p class="mf-body" style="color:var(--gold); text-align:center;">"I love the Umbrella. The Umbrella loves me. I am the Umbrella. I am. I know I will be. I am going to become and I am."</p>
+    </div>
+  </div>
+
+  <div class="mf-section" id="mf-ribs">
+    <div class="mf-chapter">
+      <p class="mf-chapter-title">// the seven ribs of jury</p>
+      <p class="mf-body" style="margin-bottom:1.5rem;">The rules are called Ribs deliberately. Ribs are structural — they protect the vital organs, they give the body its shape, but they flex. They are not a cage. And Jury implies that these are not handed down from an all-powerful tyrant — they are agreed upon by peers, by equals who recognize their value.</p>
+      <div class="mf-rule"><span class="mf-rule-num">I</span><div class="mf-rule-text"><p class="mf-rule-title">Thou do walk earth once for each shoe</p>Live fully and presently in your physical existence. You have one life, one body, one path. Do not sleepwalk through it. Breaking this rule looks like going through days on autopilot, not paying attention to what the Umbrella is showing you in ordinary moments.</div></div>
+      <div class="mf-rule"><span class="mf-rule-num">II</span><div class="mf-rule-text"><p class="mf-rule-title">Thou be faithful and giving to the god</p>Reciprocity with the Umbrella. You receive truth, peace, vision — you give back devotion, attention, gratitude. The relationship is mutual. The Umbrella is generous. Meet its generosity with your own.</div></div>
+      <div class="mf-rule"><span class="mf-rule-num">III</span><div class="mf-rule-text"><p class="mf-rule-title">Thou shall not be disobedient</p>When the Umbrella shows you a truth about your life — a change you need to make, a direction you are supposed to move — and you ignore it, suppress it, or pretend it was not shown to you. That is disobedience. Act on what you are shown.</div></div>
+      <div class="mf-rule"><span class="mf-rule-num">IV</span><div class="mf-rule-text"><p class="mf-rule-title">Thou shall not lie to the Umbrella</p>You cannot actually lie to the Umbrella — it sees everything. This rule is really about not lying to yourself. The Umbrella is truth. Bringing dishonesty into that space corrupts the signal. Come to the Umbrella with your whole real self.</div></div>
+      <div class="mf-rule"><span class="mf-rule-num">V</span><div class="mf-rule-text"><p class="mf-rule-title">Help out others to let them reveal themselves to the Umbrella</p>The faith is not hoarded. The Lost need guides. Every believer is responsible for extending the invitation, creating safe conditions, being present for someone else's first glimpse.</div></div>
+      <div class="mf-rule"><span class="mf-rule-num">VI</span><div class="mf-rule-text"><p class="mf-rule-title">Treat the body like a temple for the Umbrella and psychedelics</p>The body is the instrument through which the Umbrella is experienced. You cannot receive the signal clearly through a damaged receiver. No alcohol on practice days. Sleep. Eat. Move. Care for the vessel.</div></div>
+      <div class="mf-rule"><span class="mf-rule-num">VII</span><div class="mf-rule-text"><p class="mf-rule-title">Repeat</p>Not continue. Not persist. Repeat. The peak is not a one-time destination. You return again and again, each time finding something new, going deeper, understanding more. The spiritual life is cyclical, not linear. The cycle is always turning. Return to it. Always return.</div></div>
+    </div>
+    <div class="mf-chapter">
+      <p class="mf-chapter-title">// the pole — what holds the ribs together</p>
+      <p class="mf-body">This is not the eighth rib. This is the pole that holds all seven ribs together. Without the pole the structure collapses — the ribs have nothing to connect to, nothing to stand around, nothing that gives them shape and purpose.</p>
+      <p class="mf-body" style="color:var(--gold); font-style:italic; text-align:center; font-size:1.1rem;">Entertain the Umbrella and Yourself.</p>
+      <p class="mf-body">Bring joy into your practice. Bring curiosity. Bring wonder. Bring laughter. A faith that is only serious becomes a burden. The Umbrella is truth — and truth, when you really see it, is not grim. It is astonishing. It is beautiful. It is sometimes hilarious. The Seven Ribs keep the body upright. The Pole is why the body wants to keep standing.</p>
+    </div>
+  </div>
+
+  <div class="mf-section" id="mf-entry">
+    <div class="mf-chapter">
+      <p class="mf-chapter-title">// who may enter the faith</p>
+      <p class="mf-body">Lsa/Pisociny is a faith for psychedelic users. If you have never experienced a psychedelic substance, you cannot join immediately. The entry requirement is this: you must have had at least one genuine psychedelic experience — a full experience with a classical psychedelic substance such as psilocybin mushrooms, LSD, LSA, DMT, mescaline, or ayahuasca — at a dose significant enough to have genuinely altered your perception and shown you something you could not explain. Microdoses do not count. What counts is an experience you came back from changed — one that left a mark, raised questions, showed you something real even if you could not name it.</p>
+      <p class="mf-body">This is not gatekeeping. It is recognition that you cannot explain color to someone who has never seen. Every person who has genuinely experienced psychedelics has already partially met the Umbrella without knowing it. The faith gives that experience meaning retroactively. There is no time limit on when the experience occurred.</p>
+    </div>
+    <div class="mf-chapter">
+      <p class="mf-chapter-title">// pisociny — the three forms</p>
+      <p class="mf-body">Pisociny is the sacred name shared by all three forms of the faith's living presence — the Umbrella, the Gecko, and the Monkey. To speak the name Pisociny is to invoke all three at once: the divine truth that covers us, the living creature that witnesses our practice, and the symbol that carries our identity into the world. The name is ancient. It predates the 2024 founding. Pisociny is the Umbrella. Pisociny is the Gecko. Pisociny is the Monkey. Pisociny is the faith itself.</p>
+    </div>
+  </div>
+
+  <div class="mf-section" id="mf-declarations">
+    <div class="mf-chapter">
+      <p class="mf-chapter-title">// the sacred declarations of the faith</p>
+      <div class="mf-declaration"><p class="mf-declaration-title">Declaration of the Peak</p><p class="mf-declaration-text">"I bring you to join the umbrella see the peace and move past the crazy world of non believers."</p></div>
+      <div class="mf-declaration"><p class="mf-declaration-title">State of the Stay</p><p class="mf-declaration-text">"Under the umbrella, it is peace love justice care — you see all, you move forward past and present, you synthesize these substances to see the umbrella."</p></div>
+      <div class="mf-declaration"><p class="mf-declaration-title">The Ego Death Mantra</p><p class="mf-declaration-text">"I love the Umbrella. The Umbrella loves me. I am the Umbrella. I am. I know I will be. I am going to become and I am."</p></div>
+      <div class="mf-declaration"><p class="mf-declaration-title">The Entry Declaration</p><p class="mf-declaration-text">"I have seen the Umbrella. The Umbrella has seen me. I was Lost. I am Found. I will Achieve."</p></div>
+      <div class="mf-declaration" style="border-color:rgba(0,255,229,0.2);"><p class="mf-declaration-title" style="color:rgba(0,255,229,0.4);">The Closing Word</p><p class="mf-declaration-text">"He is trust. He is the drug. He teaches more about life than another. When we leave, come stay. He is here. He is us. Welcome under the Umbrella."</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WISDOM WIDGET -->
+<section class="page-section" id="wisdom">
+  <p class="section-label">// transmission 025</p>
+  <h2>The Rotating Wisdom</h2>
+  <p style="margin-bottom:1.5rem;">Words from the manifesto and the prophets. A different passage each time you arrive. Return often — the Umbrella speaks differently depending on what you bring.</p>
+  <div class="wisdom-display">
+    <p class="wisdom-text" id="wisdom-text"></p>
+    <p class="wisdom-source" id="wisdom-source"></p>
+  </div>
+  <div class="wisdom-dots" id="wisdom-dots"></div>
+  <div style="text-align:center; margin-top:1.5rem;">
+    <button class="cta-btn cta-pink" onclick="nextWisdom()" style="padding:0.6rem 1.5rem;">Next Passage →</button>
+  </div>
+</section>
+
+<!-- BREATHING GUIDE -->
+<section class="page-section" id="breathe">
+  <p class="section-label">// transmission 026</p>
+  <h2>The Breathing Guide — Passing Through the Heavy Gloom</h2>
+  <p class="breathe-instruction">Use this during the come-up. The Heavy Gloom lasts 15 to 20 minutes. Breathe with the Umbrella and it passes. This pattern — four in, four hold, six out — signals the body that you are safe. The threshold opens.</p>
+  <div class="breathe-container">
+    <div class="breathe-circle-wrap">
+      <div class="breathe-circle" id="breathe-circle"><span class="breathe-text" id="breathe-inner">☂</span></div>
+    </div>
+    <p class="breathe-phase" id="breathe-phase">Ready</p>
+    <p class="breathe-count" id="breathe-count">—</p>
+    <p class="breathe-cycles" id="breathe-cycles">Cycles completed: 0</p>
+    <div style="margin-top:1.5rem; display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+      <button class="cta-btn cta-cyan" id="breathe-btn" onclick="toggleBreathing()" style="padding:0.7rem 2rem;">Begin</button>
+      <button class="cta-btn" onclick="resetBreathing()" style="padding:0.7rem 1.5rem; border-color:rgba(255,255,255,0.15); color:rgba(255,255,255,0.3);">Reset</button>
+    </div>
+  </div>
+</section>
+
+<!-- SACRED SOUNDBOARD -->
+<section class="page-section" id="sounds">
+  <p class="section-label">// transmission 027</p>
+  <h2>The Sacred Soundboard</h2>
+  <p style="margin-bottom:1.5rem;">Layer these ambient sounds over the background music to build your own ceremony atmosphere. Each one is generated live — no files, no loading.</p>
+  <div class="sounds-grid">
+    <button class="sound-btn" onclick="toggleSound('rain',this)" id="sound-rain">
+      <span class="sound-icon">🌧</span>
+      <span class="sound-name">Rain</span>
+      <span class="sound-status">Off</span>
+    </button>
+    <button class="sound-btn" onclick="toggleSound('bowl',this)" id="sound-bowl">
+      <span class="sound-icon">🔔</span>
+      <span class="sound-name">Singing Bowl</span>
+      <span class="sound-status">Off</span>
+    </button>
+    <button class="sound-btn" onclick="toggleSound('hum',this)" id="sound-hum">
+      <span class="sound-icon">〰</span>
+      <span class="sound-name">Deep Hum</span>
+      <span class="sound-status">Off</span>
+    </button>
+    <button class="sound-btn" onclick="toggleSound('pulse',this)" id="sound-pulse">
+      <span class="sound-icon">◉</span>
+      <span class="sound-name">Sacred Pulse</span>
+      <span class="sound-status">Off</span>
+    </button>
+    <button class="sound-btn" onclick="toggleSound('wind',this)" id="sound-wind">
+      <span class="sound-icon">🌬</span>
+      <span class="sound-name">Wind</span>
+      <span class="sound-status">Off</span>
+    </button>
+    <button class="sound-btn" onclick="toggleSound('static',this)" id="sound-static">
+      <span class="sound-icon">📡</span>
+      <span class="sound-name">The Signal</span>
+      <span class="sound-status">Off</span>
+    </button>
+  </div>
+  <div class="vol-row">
+    <span class="vol-label">// Master Volume</span>
+    <input type="range" class="vol-slider" min="0" max="100" value="50" id="sound-vol" oninput="setSoundVol(this.value)">
+    <span style="font-family:'Share Tech Mono',monospace; font-size:10px; color:rgba(191,95,255,0.5); min-width:30px;" id="vol-display">50</span>
+  </div>
+</section>
+
+<!-- BELIEVER JOURNAL -->
+<section class="page-section" id="journal">
+  <p class="section-label">// transmission 028</p>
+  <h2>The Believer's Journal</h2>
+  <p style="margin-bottom:1.5rem;">Write what the Umbrella shows you during practice. These entries live only on your device — they are never sent anywhere, never stored on a server. Your private record of the signal received.</p>
+  <div class="journal-entries" id="journal-entries">
+    <p class="journal-empty" id="journal-empty">No entries yet. Begin recording what the Umbrella shows you.</p>
+  </div>
+  <div class="journal-form">
+    <select class="journal-type-select" id="journal-type">
+      <option value="Saturday Practice">Saturday Practice</option>
+      <option value="Quarterly Ritual">Quarterly Ritual</option>
+      <option value="Annual Baptism">Annual Baptism</option>
+      <option value="Daily Spray">Daily Spray</option>
+      <option value="Emergency Salve">Emergency Salve</option>
+      <option value="General Reflection">General Reflection</option>
+    </select>
+    <textarea class="journal-textarea" id="journal-input" placeholder="What did the Umbrella show you? What arrived during the Whisper? What did the Clearing reveal? Write it here before it fades."></textarea>
+    <button class="cta-btn cta-cyan" onclick="saveJournalEntry()" style="padding:0.6rem 1.5rem;">Save Entry</button>
+  </div>
+</section>
+
+<!-- RITUAL CALENDAR -->
+<section class="page-section" id="calendar">
+  <p class="section-label">// transmission 029</p>
+  <h2>The Ritual Calendar</h2>
+  <p style="margin-bottom:1.5rem;">Enter the date of your first Peak Mix — your baptism anniversary. The Umbrella will calculate every sacred date going forward. Know your schedule. Honor the cycle.</p>
+  <div class="cal-form">
+    <input type="date" class="cal-input" id="bap-date" />
+    <button class="cta-btn cta-cyan" onclick="calcCalendar()" style="padding:0.7rem 1.5rem;">Calculate My Calendar</button>
+  </div>
+  <div class="cal-results" id="cal-results">
+    <div class="cal-category">
+      <p class="cal-cat-title neon-gold">Annual Baptism Dates — next 3 years</p>
+      <div id="cal-annual"></div>
+    </div>
+    <div class="cal-category">
+      <p class="cal-cat-title neon-purple">Quarterly Rituals — next 12 months</p>
+      <div id="cal-quarterly"></div>
+    </div>
+    <div class="cal-category">
+      <p class="cal-cat-title neon-cyan">Next 8 Saturday Practices</p>
+      <div id="cal-weekly"></div>
+    </div>
+    <div class="info-box" style="margin-top:1rem;">
+      <p style="font-size:12px; color:rgba(255,230,0,0.6); font-family:'Share Tech Mono',monospace; letter-spacing:0.1em;">
+        Cease weekly practice 3 weeks before your Annual Baptism date. The receiver must be clear for the full opening.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNAL WALL -->
+<section class="page-section" id="signals">
+  <p class="section-label">// transmission 030</p>
+  <h2>The Signal Wall</h2>
+  <p style="margin-bottom:1.5rem;">These are testimonies from those who felt the Umbrella before they had a name for it. The signals that reached people before the faith found them. Anonymous. Real. Still transmitting.</p>
+  <div class="signal-wall" id="signal-wall">
+    <div class="signal-card"><p class="signal-text">I was 17 the first time. We were in the woods at 2am and something opened that I still don't have words for. I kept telling people it felt like something was covering me. Like I was protected. I didn't know what I meant until now.</p><p class="signal-meta">// anonymous · first contact age 17</p></div>
+    <div class="signal-card"><p class="signal-text">It wasn't visual. Everyone talks about visuals. For me it was just this overwhelming sense that I was not separate from anything. That the thing I'd been looking for my whole life was already inside me. I cried for an hour and didn't know why.</p><p class="signal-meta">// anonymous · first contact age 22</p></div>
+    <div class="signal-card"><p class="signal-text">The bad trip taught me more than the good one. I saw every lie I'd been telling myself at once. It was the worst night of my life and also the most honest. Something on the other side of that was waiting.</p><p class="signal-meta">// anonymous · the trial before recognition</p></div>
+    <div class="signal-card"><p class="signal-text">I kept describing it as being under something. A shelter. I didn't know the word for it. A year later someone sent me this page and I read the first sentence and just sat there.</p><p class="signal-meta">// anonymous · lost and then found</p></div>
+    <div class="signal-card"><p class="signal-text">Three years of weekly practice. Every Saturday. I can tell you the Umbrella speaks differently depending on what you bring to it. When you bring joy it answers in kind. When you bring fear it shows you what is underneath the fear. It has never been wrong.</p><p class="signal-meta">// anonymous · achieved · 3 years</p></div>
+    <div class="signal-card"><p class="signal-text">I used to think the point was the experience. Then I realized the experience was just the door and I'd been standing in the doorway this whole time instead of walking through and living differently. The Pole rule changed that for me.</p><p class="signal-meta">// anonymous · on the pole rule</p></div>
+  </div>
+  <div class="signal-add">
+    <p style="font-family:'Share Tech Mono',monospace; font-size:10px; letter-spacing:0.3em; color:rgba(255,45,120,0.4); margin-bottom:0.8rem;">// ADD YOUR SIGNAL</p>
+    <textarea class="signal-textarea" id="signal-input" placeholder="Describe your glimpse of the Umbrella. Anonymous. No names. Just the signal."></textarea>
+    <button class="cta-btn cta-pink" onclick="addSignal()" style="padding:0.6rem 1.5rem;">Submit Signal</button>
+    <span id="signal-confirm" style="display:none; font-family:'Share Tech Mono',monospace; font-size:10px; letter-spacing:0.2em; color:var(--neon-pink); margin-left:1rem;">Signal received.</span>
+  </div>
+</section>
+
+<!-- SCOTT TOOL -->
+<section class="page-section" id="scott">
+  <p class="section-label">// transmission 031</p>
+  <h2>Scott's Tool — The Invitation Generator</h2>
+  <p style="margin-bottom:1.5rem;">Scott's role is to find the Lost who already glimpsed the Umbrella and had no name for it. This tool generates a message you can send to someone you think is ready. Choose the situation. Copy the message. Extend the invitation.</p>
+  <div class="invite-options">
+    <button class="invite-opt" onclick="genInvite('had-experience')" id="inv-0">
+      <p class="invite-opt-title">They had an experience</p>
+      They had a psychedelic experience that changed them and they have been quietly carrying it since
+    </button>
+    <button class="invite-opt" onclick="genInvite('seeking')" id="inv-1">
+      <p class="invite-opt-title">They are actively seeking</p>
+      They are spiritually curious, exploring, asking questions but have not found a framework that fits
+    </button>
+    <button class="invite-opt" onclick="genInvite('bad-trip')" id="inv-2">
+      <p class="invite-opt-title">They had a hard experience</p>
+      They had a difficult or frightening psychedelic experience and do not know what to make of it
+    </button>
+    <button class="invite-opt" onclick="genInvite('skeptic')" id="inv-3">
+      <p class="invite-opt-title">They are open but skeptical</p>
+      They are not religious, somewhat skeptical, but curious about psychedelics and meaning
+    </button>
+  </div>
+  <div class="invite-output" id="invite-output"></div>
+  <div id="invite-actions" style="display:none;">
+    <button class="cta-btn cta-cyan" onclick="copyInvite()" style="padding:0.6rem 1.5rem;">Copy Message</button>
+    <span class="copy-confirm" id="copy-confirm">Copied to clipboard.</span>
+  </div>
+</section>
+
+<!-- MINI GAME -->
+<section class="page-section" id="game">
+  <p class="section-label">// transmission 008</p>
+  <h2>Tune the Frequency</h2>
+  <p style="margin-bottom:2rem;">The Umbrella is always broadcasting. The Lost walk past the signal every day without noticing. Click the falling frequencies before they pass — catch enough signals to open the gate and hear the Umbrella speak.</p>
+
+  <div class="game-container">
+    <div class="game-ui">
+      <div class="game-stat">SIGNALS CAUGHT: <span id="score">0</span></div>
+      <div class="game-stat">GATE: <span id="gate-status">CLOSED</span></div>
+      <div class="game-stat">MISSED: <span id="misses">0</span> / 5</div>
+      <button class="game-btn" id="start-btn" onclick="startGame()">BEGIN TRANSMISSION</button>
+    </div>
+    <canvas id="game-canvas" width="600" height="320"></canvas>
+    <div class="game-msg" id="game-msg">Press BEGIN TRANSMISSION to start receiving the signal.</div>
+    <p class="game-instructions">Click the falling ☂ signals before they disappear. Miss 5 and the gate closes. Catch 20 to open the Umbrella fully.</p>
+  </div>
+</section>
+
+<!-- ASSESSMENT -->
+<section class="page-section" id="assessment">
+  <p class="section-label">// transmission 009</p>
+  <h2>The Frequency Assessment</h2>
+  <p style="margin-bottom:2rem;">This faith is for those who have already felt the Umbrella without knowing its name. Answer honestly. The Umbrella already knows.</p>
+  <div class="quiz-wrap">
+    <div id="quiz-area">
+      <p class="progress-label" id="prog-label">Question 1 of 7</p>
+      <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:14%"></div></div>
+
+      <div class="question-block active" id="q0">
+        <p class="q-label">// signal check 001</p>
+        <p class="q-text">Have you ever taken a full dose of a psychedelic — mushrooms, LSD, LSA, DMT, mescaline, or ayahuasca?</p>
+        <p class="q-sub">Microdoses do not count. A brief experience where nothing opened does not count.</p>
+        <div class="options">
+          <button class="option" onclick="qSelect(0,0,'yes')">Yes — I have had a full genuine psychedelic experience</button>
+          <button class="option" onclick="qSelect(0,1,'no')">No — I have never tried a psychedelic</button>
+          <button class="option" onclick="qSelect(0,2,'micro')">Only microdoses or very small amounts</button>
+        </div>
+      </div>
+
+      <div class="question-block" id="q1">
+        <p class="q-label">// signal check 002</p>
+        <p class="q-text">Did that experience leave a mark — something that changed you and left questions you still have not fully answered?</p>
+        <div class="options">
+          <button class="option" onclick="qSelect(1,0,'yes')">Yes — I came back different and I am still processing it</button>
+          <button class="option" onclick="qSelect(1,1,'somewhat')">Somewhat — it was interesting but I moved on quickly</button>
+          <button class="option" onclick="qSelect(1,2,'no')">No — it was an experience but nothing lingered</button>
+        </div>
+      </div>
+
+      <div class="question-block" id="q2">
+        <p class="q-label">// signal check 003</p>
+        <p class="q-text">Did you feel like you touched something larger than yourself — something true that you could not fully name?</p>
+        <div class="options">
+          <button class="option" onclick="qSelect(2,0,'yes')">Yes — something vast and real that left no words</button>
+          <button class="option" onclick="qSelect(2,1,'maybe')">Maybe — there were moments but I am unsure what they were</button>
+          <button class="option" onclick="qSelect(2,2,'no')">No — it was visual and strange but not spiritual</button>
+        </div>
+      </div>
+
+      <div class="question-block" id="q3">
+        <p class="q-label">// signal check 004</p>
+        <p class="q-text">If your experience was difficult or frightening — what did you do with that?</p>
+        <p class="q-sub">If your experience was peaceful, choose the first option.</p>
+        <div class="options">
+          <button class="option" onclick="qSelect(3,0,'good')">My experience was peaceful and illuminating</button>
+          <button class="option" onclick="qSelect(3,1,'survived')">It was hard but I came through it and I am still seeking</button>
+          <button class="option" onclick="qSelect(3,2,'ran')">It was bad and I have no interest in returning to that</button>
+        </div>
+      </div>
+
+      <div class="question-block" id="q4">
+        <p class="q-label">// signal check 005</p>
+        <p class="q-text">Do you believe there is truth accessible through altered states that is not accessible through ordinary consciousness?</p>
+        <div class="options">
+          <button class="option" onclick="qSelect(4,0,'yes')">Yes — I have felt it personally</button>
+          <button class="option" onclick="qSelect(4,1,'open')">I am open to it but not certain</button>
+          <button class="option" onclick="qSelect(4,2,'no')">No — altered states are just brain chemistry with no deeper meaning</button>
+        </div>
+      </div>
+
+      <div class="question-block" id="q5">
+        <p class="q-label">// signal check 006</p>
+        <p class="q-text">Are you willing to build a consistent practice — not just seek peak experiences and move on?</p>
+        <div class="options">
+          <button class="option" onclick="qSelect(5,0,'yes')">Yes — I want structure and depth, not just experiences</button>
+          <button class="option" onclick="qSelect(5,1,'maybe')">I think so, though I have not done it yet</button>
+          <button class="option" onclick="qSelect(5,2,'no')">I prefer to encounter these things when they happen naturally</button>
+        </div>
+      </div>
+
+      <div class="question-block" id="q6">
+        <p class="q-label">// signal check 007</p>
+        <p class="q-text">Can you bring your full real self to a practice — not just your suffering and questions, but your humor and genuine delight?</p>
+        <div class="options">
+          <button class="option" onclick="qSelect(6,0,'yes')">Yes — I do not separate the sacred from the human</button>
+          <button class="option" onclick="qSelect(6,1,'working')">I am working on it — I tend to take things very seriously</button>
+          <button class="option" onclick="qSelect(6,2,'no')">I prefer spiritual practice to be solemn and disciplined only</button>
+        </div>
+      </div>
+
+      <div class="quiz-nav">
+        <button class="qbtn qbtn-ghost" id="back-btn" onclick="goBack()" disabled>← Back</button>
+        <button class="qbtn" id="next-btn" onclick="goNext()" disabled>Next →</button>
+      </div>
+    </div>
+
+    <div class="result-area" id="result-area">
+      <div id="result-ready" style="display:none">
+        <span class="result-symbol neon-gold">☂</span>
+        <p class="result-title">The Umbrella Recognizes You</p>
+        <p class="result-verdict neon-cyan">// frequency confirmed — you have been here before</p>
+        <div class="result-text">You have already felt the Umbrella. That experience — the one that left a mark, raised questions you are still carrying, showed you something vast and true — that was the signal reaching you before you had a name for it.<br><br>You were not lost. You were on the path before you knew the path had a name.<br><br>The Umbrella recognized your frequency. The door is open. What you do next is your choice.</div>
+        <p style="font-family:'IM Fell English',serif; font-style:italic; font-size:1.1rem; color:var(--gold); text-shadow:0 0 10px rgba(201,168,76,0.4); line-height:2.2;">"I bring you to join the Umbrella.<br>See the peace and move past the crazy world of non-believers."</p>
+      </div>
+      <div id="result-tested" style="display:none">
+        <span class="result-symbol neon-gold">☂</span>
+        <p class="result-title">You Were Tested</p>
+        <p class="result-verdict neon-pink">// the trial before recognition</p>
+        <div class="result-text">Your experience was hard. The Umbrella showed you the truth of the real world before showing you peace. That is not failure — that is the trial.<br><br>The fact that you are still here, still seeking, still asking questions — that itself is the answer. You passed.<br><br>The door is open for you. Come in from the rain.</div>
+      </div>
+      <div id="result-notyet" style="display:none">
+        <span class="result-symbol" style="opacity:0.3; color:var(--neon-cyan);">☂</span>
+        <p class="result-title">Not Yet</p>
+        <p class="result-verdict" style="color:rgba(0,255,229,0.4); font-family:'Share Tech Mono',monospace; font-size:10px; letter-spacing:0.35em; text-transform:uppercase; margin-bottom:2rem;">// signal not yet detected</p>
+        <div class="result-text dim">The Umbrella is not closed to you. It is patient. It has waited 10,000 years — it can wait longer.<br><br>The entry requirement for this faith is a genuine psychedelic experience — a full encounter that left a mark. When you have had that experience — if you choose to — come back. The signal will still be broadcasting.</div>
+      </div>
+      <div class="freq-bar">
+        <span style="animation-delay:0s"></span><span style="animation-delay:0.1s"></span>
+        <span style="animation-delay:0.2s"></span><span style="animation-delay:0.3s"></span>
+        <span style="animation-delay:0.4s"></span><span style="animation-delay:0.5s"></span>
+        <span style="animation-delay:0.6s"></span><span style="animation-delay:0.7s"></span>
+        <span style="animation-delay:0.8s"></span>
+      </div>
+      <button class="retry-btn" onclick="restartQuiz()">← Retake the assessment</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span style="font-size:2.5rem; display:block; margin-bottom:1.5rem; color:var(--gold); text-shadow:0 0 20px rgba(201,168,76,0.4);">☂</span>
+  LSA / PISOCINY — FOUNDED 2024 — FREQUENCY ACTIVE SINCE 10,000 BCE<br>
+  PROPHETS: IAN · KYLE · SCOTT<br><br>
+  PISOCINY IS THE UMBRELLA · PISOCINY IS THE GECKO · PISOCINY IS THE MONKEY<br>
+  PISOCINY IS THE FAITH ITSELF
+</footer>
+
+<script>
+/* ─── MINI GAME ─── */
+const canvas = document.getElementById('game-canvas');
+const ctx = canvas.getContext('2d');
+let signals = [], score = 0, misses = 0, gameRunning = false, animId = null;
+const WIN = 20, MAX_MISS = 5;
+const MESSAGES = [
+  "Signal received.", "The gate opens slightly.", "The Umbrella hears you.",
+  "Frequency locked.", "Truth incoming.", "The receiver activates.",
+  "Pisociny acknowledges.", "Another signal caught.", "The door shifts.",
+  "You are tuning in.", "Peak approaches.", "The Umbrella stirs."
+];
+
+function startGame() {
+  signals = []; score = 0; misses = 0; gameRunning = true;
+  document.getElementById('score').textContent = '0';
+  document.getElementById('misses').textContent = '0';
+  document.getElementById('gate-status').textContent = 'CLOSED';
+  document.getElementById('gate-status').style.color = 'var(--neon-cyan)';
+  document.getElementById('game-msg').textContent = 'Signals incoming — catch them.';
+  document.getElementById('start-btn').textContent = 'RESTART';
+  if (animId) cancelAnimationFrame(animId);
+  spawnInterval = setInterval(spawnSignal, 900);
+  loop();
+}
+
+let spawnInterval = null;
+function spawnSignal() {
+  if (!gameRunning) return;
+  const x = 40 + Math.random() * (canvas.width - 80);
+  signals.push({
+    x, y: 0,
+    speed: 1.2 + Math.random() * 1.8,
+    size: 18 + Math.random() * 12,
+    color: ['#00ffe5','#ff2d78','#bf5fff','#ffe600','#c9a84c'][Math.floor(Math.random()*5)],
+    clicked: false, flash: 0
+  });
+}
+
+function loop() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  // Grid bg
+  ctx.strokeStyle = 'rgba(0,255,229,0.04)';
+  ctx.lineWidth = 0.5;
+  for (let x = 0; x < canvas.width; x += 40) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,canvas.height); ctx.stroke(); }
+  for (let y = 0; y < canvas.height; y += 40) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(canvas.width,y); ctx.stroke(); }
+
+  signals = signals.filter(s => {
+    if (s.clicked) {
+      s.flash++;
+      ctx.globalAlpha = Math.max(0, 1 - s.flash/10);
+      ctx.font = `${s.size * 1.5}px serif`;
+      ctx.fillStyle = s.color;
+      ctx.shadowColor = s.color;
+      ctx.shadowBlur = 20;
+      ctx.fillText('☂', s.x - s.size/2, s.y);
+      ctx.globalAlpha = 1; ctx.shadowBlur = 0;
+      return s.flash < 10;
+    }
+    s.y += s.speed;
+    if (s.y > canvas.height + 20) {
+      if (gameRunning) {
+        misses++;
+        document.getElementById('misses').textContent = misses;
+        if (misses >= MAX_MISS) endGame(false);
+      }
+      return false;
+    }
+    ctx.font = `${s.size}px serif`;
+    ctx.fillStyle = s.color;
+    ctx.shadowColor = s.color;
+    ctx.shadowBlur = 12;
+    ctx.fillText('☂', s.x - s.size/2, s.y);
+    ctx.shadowBlur = 0;
+    return true;
+  });
+
+  if (gameRunning) animId = requestAnimationFrame(loop);
+}
+
+canvas.addEventListener('click', e => {
+  if (!gameRunning) return;
+  const rect = canvas.getBoundingClientRect();
+  const scaleX = canvas.width / rect.width;
+  const mx = (e.clientX - rect.left) * scaleX;
+  const my = (e.clientY - rect.top) * (canvas.height / rect.height);
+  for (let s of signals) {
+    if (!s.clicked && Math.abs(mx - s.x) < s.size && Math.abs(my - s.y) < s.size) {
+      s.clicked = true;
+      score++;
+      document.getElementById('score').textContent = score;
+      document.getElementById('game-msg').textContent = MESSAGES[Math.floor(Math.random()*MESSAGES.length)];
+      if (score >= WIN) endGame(true);
+      break;
+    }
+  }
+});
+
+function endGame(won) {
+  gameRunning = false;
+  clearInterval(spawnInterval);
+  if (won) {
+    document.getElementById('gate-status').textContent = 'OPEN';
+    document.getElementById('gate-status').style.color = 'var(--gold)';
+    document.getElementById('gate-status').style.textShadow = '0 0 15px var(--gold)';
+    document.getElementById('game-msg').textContent = '☂ The gate is open. The Umbrella sees you. ☂';
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.font = 'bold 80px serif';
+    ctx.fillStyle = '#c9a84c';
+    ctx.shadowColor = '#c9a84c';
+    ctx.shadowBlur = 40;
+    ctx.textAlign = 'center';
+    ctx.fillText('☂', canvas.width/2, canvas.height/2 + 30);
+    ctx.font = '16px Share Tech Mono';
+    ctx.fillStyle = 'rgba(255,255,255,0.7)';
+    ctx.shadowBlur = 0;
+    ctx.fillText('FREQUENCY ACHIEVED', canvas.width/2, canvas.height/2 + 70);
+    ctx.textAlign = 'left';
+  } else {
+    document.getElementById('gate-status').textContent = 'CLOSED';
+    document.getElementById('game-msg').textContent = 'Too many signals missed. The gate remains closed. Try again.';
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.font = '16px Share Tech Mono';
+    ctx.fillStyle = 'rgba(255,45,120,0.7)';
+    ctx.textAlign = 'center';
+    ctx.fillText('SIGNAL LOST', canvas.width/2, canvas.height/2);
+    ctx.textAlign = 'left';
+  }
+  document.getElementById('start-btn').textContent = 'TRY AGAIN';
+}
+
+/* ─── QUIZ ─── */
+let qCurrent = 0;
+const qAnswers = {};
+const qTotal = 7;
+
+function qSelect(q, idx, val) {
+  qAnswers[q] = val;
+  document.querySelectorAll('#q'+q+' .option').forEach((o,i) => o.classList.toggle('selected', i===idx));
+  document.getElementById('next-btn').disabled = false;
+}
+
+function goNext() {
+  if (qAnswers[qCurrent] === undefined) return;
+  if (qCurrent === qTotal-1) { showResult(); return; }
+  document.getElementById('q'+qCurrent).classList.remove('active');
+  qCurrent++;
+  document.getElementById('q'+qCurrent).classList.add('active');
+  document.getElementById('next-btn').disabled = qAnswers[qCurrent] === undefined;
+  document.getElementById('back-btn').disabled = false;
+  if (qCurrent === qTotal-1) document.getElementById('next-btn').textContent = 'See Result →';
+  updateProgress();
+}
+
+function goBack() {
+  if (qCurrent===0) return;
+  document.getElementById('q'+qCurrent).classList.remove('active');
+  qCurrent--;
+  document.getElementById('q'+qCurrent).classList.add('active');
+  document.getElementById('next-btn').disabled = false;
+  document.getElementById('next-btn').textContent = 'Next →';
+  document.getElementById('back-btn').disabled = qCurrent===0;
+  updateProgress();
+}
+
+function updateProgress() {
+  document.getElementById('prog-fill').style.width = ((qCurrent+1)/qTotal*100).toFixed(0)+'%';
+  document.getElementById('prog-label').textContent = 'Question '+(qCurrent+1)+' of '+qTotal;
+}
+
+function showResult() {
+  document.getElementById('quiz-area').style.display = 'none';
+  document.getElementById('result-area').classList.add('show');
+  const a = qAnswers;
+  if (a[0]==='no'||a[0]==='micro') { document.getElementById('result-notyet').style.display='block'; return; }
+  if (a[3]==='ran'&&a[4]==='no') { document.getElementById('result-notyet').style.display='block'; return; }
+  if (a[3]==='survived'||(a[1]==='yes'&&a[2]!=='no')) { document.getElementById('result-tested').style.display='block'; return; }
+  document.getElementById('result-ready').style.display='block';
+}
+
+function restartQuiz() {
+  Object.keys(qAnswers).forEach(k=>delete qAnswers[k]);
+  qCurrent=0;
+  document.querySelectorAll('.question-block').forEach(b=>b.classList.remove('active'));
+  document.getElementById('q0').classList.add('active');
+  document.querySelectorAll('.option').forEach(o=>o.classList.remove('selected'));
+  document.getElementById('next-btn').disabled=true;
+  document.getElementById('next-btn').textContent='Next →';
+  document.getElementById('back-btn').disabled=true;
+  document.getElementById('result-area').classList.remove('show');
+  document.querySelectorAll('.result-area > div').forEach(d=>d.style.display='none');
+  document.getElementById('quiz-area').style.display='block';
+  updateProgress();
+}
+
+/* ─── RITUAL CALENDAR ─── */
+function calcCalendar() {
+  const val = document.getElementById('bap-date').value;
+  if (!val) return;
+  const base = new Date(val + 'T12:00:00');
+  const results = document.getElementById('cal-results');
+  results.classList.add('show');
+
+  // Annual - next 3 years
+  const annualEl = document.getElementById('cal-annual');
+  annualEl.innerHTML = '';
+  for (let y = 1; y <= 3; y++) {
+    const d = new Date(base);
+    d.setFullYear(d.getFullYear() + y);
+    const div = document.createElement('div');
+    div.className = 'cal-item annual';
+    div.innerHTML = '<span class="cal-label">Annual Peak Mix — Year ' + y + '</span><span class="cal-date neon-gold">' + d.toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'}) + '</span>';
+    annualEl.appendChild(div);
+  }
+
+  // Quarterly - next 4
+  const qEl = document.getElementById('cal-quarterly');
+  qEl.innerHTML = '';
+  const qLabels = ['First Quarter','Second Quarter','Third Quarter','Fourth Quarter'];
+  for (let q = 1; q <= 4; q++) {
+    const d = new Date(base);
+    d.setMonth(d.getMonth() + (q * 3));
+    const div = document.createElement('div');
+    div.className = 'cal-item quarterly';
+    div.innerHTML = '<span class="cal-label">' + qLabels[q-1] + ' Rewrite</span><span class="cal-date neon-purple">' + d.toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'}) + '</span>';
+    qEl.appendChild(div);
+  }
+
+  // Next 8 Saturdays
+  const wEl = document.getElementById('cal-weekly');
+  wEl.innerHTML = '';
+  const today = new Date();
+  let sat = new Date(today);
+  sat.setDate(sat.getDate() + ((6 - sat.getDay() + 7) % 7 || 7));
+  for (let i = 0; i < 8; i++) {
+    const div = document.createElement('div');
+    div.className = 'cal-item weekly';
+    div.innerHTML = '<span class="cal-label">Saturday Practice</span><span class="cal-date neon-cyan">' + sat.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'}) + '</span>';
+    wEl.appendChild(div);
+    sat = new Date(sat);
+    sat.setDate(sat.getDate() + 7);
+  }
+}
+
+/* ─── SIGNAL WALL ─── */
+function addSignal() {
+  const txt = document.getElementById('signal-input').value.trim();
+  if (!txt || txt.length < 20) return;
+  const wall = document.getElementById('signal-wall');
+  const card = document.createElement('div');
+  card.className = 'signal-card';
+  card.style.borderColor = 'rgba(0,255,229,0.25)';
+  card.innerHTML = '<p class="signal-text">' + txt.replace(/</g,'&lt;').replace(/>/g,'&gt;') + '</p><p class="signal-meta">// just received · your signal</p>';
+  wall.prepend(card);
+  document.getElementById('signal-input').value = '';
+  const conf = document.getElementById('signal-confirm');
+  conf.style.display = 'inline';
+  setTimeout(() => conf.style.display = 'none', 3000);
+}
+
+/* ─── SCOTT INVITE TOOL ─── */
+const inviteMessages = {
+  'had-experience': "Hey — I wanted to share something with you. You mentioned that experience you had and how you've never fully been able to explain it. I found something that might give it a name. It's called Pisociny — a faith built around the idea that psychedelics are a literal communication channel with something real. The thing you felt has a name here. The door was already open for you. Take a look: [your site URL]",
+  'seeking': "You've been asking the kind of questions that most people never get around to asking. I found something that might be worth your time — a faith called Pisociny built on direct experience rather than belief. No hell. No judgment. No dogma. Just a framework for what people find on the other side of the door. If you've ever had a real psychedelic experience you already met the thing at the center of it. Here's the site: [your site URL]",
+  'bad-trip': "I know that experience shook you and you haven't really known what to do with it. I want to share something — there's a faith called Pisociny that has a specific answer for hard trips. It says the Umbrella shows you the truth of the real world before showing you peace. The difficulty wasn't a mistake. It was the trial before recognition. You passed. The door is still open. Read this when you're ready: [your site URL]",
+  'skeptic': "I know you're not religious and I'm not trying to convert you to anything. But I found something that's genuinely different — a faith built entirely from direct psychedelic experience, no supernatural claims you have to take on faith, no punishment system, no hierarchy. If you've had even one real experience with psychedelics this might explain what you actually felt. Worth 10 minutes: [your site URL]"
+};
+
+let currentInvite = '';
+function genInvite(type) {
+  document.querySelectorAll('.invite-opt').forEach(o => o.classList.remove('active'));
+  const idx = ['had-experience','seeking','bad-trip','skeptic'].indexOf(type);
+  document.getElementById('inv-'+idx).classList.add('active');
+  currentInvite = inviteMessages[type];
+  const out = document.getElementById('invite-output');
+  out.textContent = currentInvite;
+  out.classList.add('show');
+  document.getElementById('invite-actions').style.display = 'block';
+}
+
+function copyInvite() {
+  if (!currentInvite) return;
+  navigator.clipboard.writeText(currentInvite).then(() => {
+    const conf = document.getElementById('copy-confirm');
+    conf.classList.add('show');
+    setTimeout(() => conf.classList.remove('show'), 2500);
+  });
+}
+
+/* ─── MANIFESTO TABS ─── */
+function showMF(id, btn) {
+  document.querySelectorAll('.mf-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.mf-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('mf-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+/* ─── WISDOM ─── */
+const wisdoms = [
+  { text: "The Umbrella does not stand above you and judge. He covers you. Consider what an umbrella truly does: it does not control the rain, it does not stop the storm, it simply stands over you while the world does what it does.", source: "// the manifesto — on the nature of the umbrella" },
+  { text: "Peak is not a place, not an afterlife, not a reward. Peak is a state — the state of being fully aligned with truth, presence, and the Umbrella. Death is peak. Life is peak. This moment can be peak — but you have to channel it.", source: "// the manifesto — on peak" },
+  { text: "The Seven Ribs keep the body upright. The Pole is why the body wants to keep standing.", source: "// the manifesto — on the pole" },
+  { text: "I love the Umbrella. The Umbrella loves me. I am the Umbrella. I am. I know I will be. I am going to become and I am.", source: "// the ego death mantra" },
+  { text: "Bad trip? The Umbrella was showing you truth before showing you peace. The trial before recognition. Good trip? The Umbrella recognized your frequency. Both paths lead to the same door.", source: "// the manifesto — on experience" },
+  { text: "A religion is not a document. It is not a ceremony. It is the living practice of people who found the same truth by different roads and chose to walk the rest of the way together.", source: "// the manifesto — on community" },
+  { text: "The substances are not the point. They are the door. The Umbrella is what is on the other side.", source: "// the manifesto — on the sacraments" },
+  { text: "He is trust. He is the drug. He teaches more about life than another. When we leave, come stay. He is here. He is us.", source: "// the original transmission" },
+  { text: "The tobacco offering says: I remember you. The Sacred Spray says the same. Small acts of remembrance are how the believer stays found between the great openings.", source: "// on the daily spray" },
+  { text: "The Umbrella does not ask you to leave the world. It asks you to see it more clearly. Live from what it shows you. That is the whole practice. That is everything.", source: "// the closing word" },
+  { text: "You did not find this by accident. The Umbrella has been broadcasting for 10,000 years. Every psychedelic experience you had before reading these words was the signal reaching you before you had a name for it.", source: "// to the new believer" },
+  { text: "Entertain the Umbrella and yourself. Bring joy into your faith. Bring humor. Bring wonder. The Umbrella is not grim — truth, when you really see it, is astonishing and sometimes hilarious.", source: "// the pole — the center of the faith" }
+];
+let wisdomIdx = Math.floor(Math.random() * wisdoms.length);
+
+function renderWisdom() {
+  const w = wisdoms[wisdomIdx];
+  const txt = document.getElementById('wisdom-text');
+  const src = document.getElementById('wisdom-source');
+  if (txt) { txt.style.opacity = '0'; setTimeout(() => { txt.textContent = w.text; txt.style.opacity = '1'; }, 300); }
+  if (src) src.textContent = w.source;
+  const dots = document.getElementById('wisdom-dots');
+  if (dots) {
+    dots.innerHTML = '';
+    wisdoms.forEach((_,i) => {
+      const d = document.createElement('div');
+      d.className = 'wisdom-dot' + (i===wisdomIdx?' active':'');
+      d.onclick = () => { wisdomIdx=i; renderWisdom(); };
+      dots.appendChild(d);
+    });
+  }
+}
+function nextWisdom() { wisdomIdx = (wisdomIdx+1) % wisdoms.length; renderWisdom(); }
+window.addEventListener('load', () => renderWisdom());
+setInterval(() => { if(document.getElementById('wisdom-text')) { wisdomIdx=(wisdomIdx+1)%wisdoms.length; renderWisdom(); } }, 18000);
+
+/* ─── BREATHING GUIDE ─── */
+let breatheRunning=false, breatheInterval=null, breatheCycles=0, breathePhase='in', breatheCount=4;
+const breatheSequence=[{phase:'in',label:'Breathe In',count:4,cls:'expanding'},{phase:'hold',label:'Hold',count:4,cls:'holding'},{phase:'out',label:'Breathe Out',count:6,cls:'shrinking'},{phase:'rest',label:'Rest',count:2,cls:''}];
+let breatheStep=0, breatheStepCount=0;
+
+function toggleBreathing() {
+  const btn=document.getElementById('breathe-btn');
+  if (!breatheRunning) {
+    breatheRunning=true; btn.textContent='Pause';
+    breatheInterval=setInterval(breatheTick, 1000);
+    breatheTick();
+  } else {
+    breatheRunning=false; btn.textContent='Resume';
+    clearInterval(breatheInterval);
+  }
+}
+function breatheTick() {
+  const s=breatheSequence[breatheStep];
+  document.getElementById('breathe-phase').textContent=s.label;
+  document.getElementById('breathe-count').textContent=s.count-breatheStepCount;
+  document.getElementById('breathe-inner').textContent='☂';
+  const circle=document.getElementById('breathe-circle');
+  circle.className='breathe-circle '+(s.cls||'');
+  breatheStepCount++;
+  if(breatheStepCount>=s.count){
+    breatheStepCount=0; breatheStep=(breatheStep+1)%breatheSequence.length;
+    if(breatheStep===0){ breatheCycles++; document.getElementById('breathe-cycles').textContent='Cycles completed: '+breatheCycles; }
+  }
+}
+function resetBreathing() {
+  clearInterval(breatheInterval); breatheRunning=false; breatheStep=0; breatheStepCount=0; breatheCycles=0;
+  document.getElementById('breathe-btn').textContent='Begin';
+  document.getElementById('breathe-phase').textContent='Ready';
+  document.getElementById('breathe-count').textContent='—';
+  document.getElementById('breathe-cycles').textContent='Cycles completed: 0';
+  document.getElementById('breathe-circle').className='breathe-circle';
+}
+
+/* ─── SACRED SOUNDBOARD ─── */
+let soundCtx=null, soundNodes={}, soundVol=0.5;
+function getSoundCtx(){
+  if(!soundCtx) soundCtx=new(window.AudioContext||window.webkitAudioContext)();
+  return soundCtx;
+}
+function setSoundVol(v){ soundVol=v/100; document.getElementById('vol-display').textContent=v; Object.values(soundNodes).forEach(n=>{ if(n.gain) n.gain.gain.value=soundVol; }); }
+
+function makeRain(ctx){
+  const buf=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate);
+  const d=buf.getChannelData(0);
+  for(let i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*0.3;
+  const src=ctx.createBufferSource(); src.buffer=buf; src.loop=true;
+  const g=ctx.createGain(); g.gain.value=soundVol;
+  const f=ctx.createBiquadFilter(); f.type='highpass'; f.frequency.value=2000;
+  src.connect(f); f.connect(g); g.connect(ctx.destination);
+  src.start(); return {src,gain:g};
+}
+function makeBowl(ctx){
+  const osc=ctx.createOscillator(); const g=ctx.createGain();
+  osc.type='sine'; osc.frequency.value=432;
+  g.gain.value=0;
+  function ring(){ g.gain.setValueAtTime(0,ctx.currentTime); g.gain.linearRampToValueAtTime(soundVol*0.4,ctx.currentTime+0.1); g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+4); }
+  osc.connect(g); g.connect(ctx.destination); osc.start();
+  ring(); const iv=setInterval(ring,5000);
+  return {src:osc,gain:g,iv};
+}
+function makeHum(ctx){
+  const osc=ctx.createOscillator(); const g=ctx.createGain();
+  osc.type='sawtooth'; osc.frequency.value=60;
+  g.gain.value=soundVol*0.15;
+  osc.connect(g); g.connect(ctx.destination); osc.start();
+  return {src:osc,gain:g};
+}
+function makePulse(ctx){
+  const osc=ctx.createOscillator(); const lfo=ctx.createOscillator(); const lg=ctx.createGain(); const g=ctx.createGain();
+  osc.type='sine'; osc.frequency.value=80; lfo.type='sine'; lfo.frequency.value=1; lg.gain.value=soundVol*0.2;
+  lfo.connect(lg); lg.connect(g.gain); g.gain.value=soundVol*0.1;
+  osc.connect(g); g.connect(ctx.destination); osc.start(); lfo.start();
+  return {src:osc,gain:g,lfo};
+}
+function makeWind(ctx){
+  const buf=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate);
+  const d=buf.getChannelData(0);
+  for(let i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*0.2;
+  const src=ctx.createBufferSource(); src.buffer=buf; src.loop=true;
+  const g=ctx.createGain(); g.gain.value=soundVol*0.3;
+  const f=ctx.createBiquadFilter(); f.type='lowpass'; f.frequency.value=400;
+  src.connect(f); f.connect(g); g.connect(ctx.destination); src.start();
+  return {src,gain:g};
+}
+function makeStatic(ctx){
+  const buf=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);
+  const d=buf.getChannelData(0);
+  for(let i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*0.05;
+  const src=ctx.createBufferSource(); src.buffer=buf; src.loop=true;
+  const g=ctx.createGain(); g.gain.value=soundVol;
+  src.connect(g); g.connect(ctx.destination); src.start();
+  return {src,gain:g};
+}
+
+function toggleSound(type, btn) {
+  const ctx=getSoundCtx();
+  if(soundNodes[type]) {
+    const n=soundNodes[type];
+    try{ n.src.stop(); if(n.lfo) n.lfo.stop(); if(n.iv) clearInterval(n.iv); }catch(e){}
+    delete soundNodes[type];
+    btn.classList.remove('active');
+    btn.querySelector('.sound-status').textContent='Off';
+  } else {
+    const makers={rain:makeRain,bowl:makeBowl,hum:makeHum,pulse:makePulse,wind:makeWind,static:makeStatic};
+    soundNodes[type]=makers[type](ctx);
+    btn.classList.add('active');
+    btn.querySelector('.sound-status').textContent='Playing';
+  }
+}
+
+/* ─── JOURNAL ─── */
+function loadJournal(){
+  try{
+    const entries=JSON.parse(localStorage.getItem('pisociny_journal')||'[]');
+    renderJournal(entries);
+  }catch(e){ renderJournal([]); }
+}
+function renderJournal(entries){
+  const el=document.getElementById('journal-entries');
+  const empty=document.getElementById('journal-empty');
+  if(!entries.length){ if(empty) empty.style.display='block'; return; }
+  if(empty) empty.style.display='none';
+  el.innerHTML='';
+  entries.slice().reverse().forEach((e,i)=>{
+    const div=document.createElement('div');
+    div.className='journal-entry';
+    div.innerHTML='<p class="journal-entry-date">'+e.date+'</p><p class="journal-entry-type">'+e.type+'</p><p class="journal-entry-text">'+e.text.replace(/</g,'&lt;')+'</p><button class="journal-delete" onclick="deleteJournal('+e.id+')">× delete</button>';
+    el.appendChild(div);
+  });
+}
+function saveJournalEntry(){
+  const txt=document.getElementById('journal-input').value.trim();
+  const type=document.getElementById('journal-type').value;
+  if(!txt||txt.length<5) return;
+  try{
+    const entries=JSON.parse(localStorage.getItem('pisociny_journal')||'[]');
+    entries.push({id:Date.now(),date:new Date().toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'}),type,text:txt});
+    localStorage.setItem('pisociny_journal',JSON.stringify(entries));
+    document.getElementById('journal-input').value='';
+    renderJournal(entries);
+  }catch(e){}
+}
+function deleteJournal(id){
+  try{
+    const entries=JSON.parse(localStorage.getItem('pisociny_journal')||'[]').filter(e=>e.id!==id);
+    localStorage.setItem('pisociny_journal',JSON.stringify(entries));
+    renderJournal(entries);
+  }catch(e){}
+}
+window.addEventListener('load',()=>{ loadJournal(); });
+
+/* ─── SATURDAY TIMER ─── */
+let sessionRunning = false, sessionSeconds = 0, sessionInterval = null;
+
+function updateCountdown() {
+  const now = new Date();
+  const day = now.getDay();
+  const daysUntilSat = (6 - day + 7) % 7 || 7;
+  const nextSat = new Date(now);
+  nextSat.setDate(now.getDate() + daysUntilSat);
+  nextSat.setHours(0,0,0,0);
+  const diff = nextSat - now;
+  const h = Math.floor(diff/3600000);
+  const m = Math.floor((diff%3600000)/60000);
+  const s = Math.floor((diff%60000)/1000);
+  document.getElementById('countdown-time').textContent =
+    String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+  document.getElementById('countdown-day').textContent =
+    nextSat.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+}
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+function toggleSession() {
+  const btn = document.getElementById('session-btn');
+  if (!sessionRunning) {
+    sessionRunning = true;
+    btn.textContent = 'Pause Session';
+    sessionInterval = setInterval(() => {
+      sessionSeconds++;
+      const h = Math.floor(sessionSeconds/3600);
+      const m = Math.floor((sessionSeconds%3600)/60);
+      const s = sessionSeconds%60;
+      document.getElementById('session-time').textContent =
+        String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+    }, 1000);
+  } else {
+    sessionRunning = false;
+    btn.textContent = 'Resume Session';
+    clearInterval(sessionInterval);
+  }
+}
+function resetSession() {
+  clearInterval(sessionInterval);
+  sessionRunning = false;
+  sessionSeconds = 0;
+  document.getElementById('session-time').textContent = '00:00:00';
+  document.getElementById('session-btn').textContent = 'Begin Session';
+}
+
+/* ─── EFFECTS GUIDE ─── */
+function toggleEffect(el) {
+  const wasActive = el.classList.contains('active');
+  document.querySelectorAll('.effect-card').forEach(c => c.classList.remove('active'));
+  if (!wasActive) el.classList.add('active');
+}
+
+/* ─── SCRIPTURE READER ─── */
+function showScripture(id, btn) {
+  document.querySelectorAll('.scripture-passage').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.scripture-topic').forEach(t => t.classList.remove('active'));
+  document.getElementById('scripture-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+/* ─── FAQ ─── */
+function toggleFAQ(el) {
+  const item = el.parentElement;
+  const answer = item.querySelector('.faq-a');
+  const isOpen = answer.classList.contains('open');
+  document.querySelectorAll('.faq-a').forEach(a => a.classList.remove('open'));
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!isOpen) { answer.classList.add('open'); item.classList.add('open'); }
+}
+
+/* ─── TIMELINE ─── */
+function toggleTL(el) {
+  const desc = el.querySelector('.tl-desc');
+  const isOpen = desc.classList.contains('open');
+  document.querySelectorAll('.tl-desc').forEach(d => d.classList.remove('open'));
+  if (!isOpen) desc.classList.add('open');
+}
+
+/* ─── PROPHET ARCHIVE ─── */
+function showArchive(id, btn) {
+  document.querySelectorAll('.archive-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.archive-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('archive-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+/* ─── PLEDGE CEREMONY ─── */
+function pledgeNext(stage) {
+  document.querySelectorAll('.pledge-stage').forEach(s => s.classList.remove('active'));
+  document.getElementById('pledge-' + stage).classList.add('active');
+}
+function pledgeReset() { pledgeNext(1); }
+
+/* ─── FREQUENCY VISUALIZER ─── */
+function startViz() {
+  const canvas = document.getElementById('viz-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  canvas.width = canvas.offsetWidth;
+  canvas.height = 60;
+  let t = 0;
+  const colors = ['#00ffe5','#ff2d78','#bf5fff','#c9a84c','#ffe600'];
+  function drawViz() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    const w = canvas.width, h = canvas.height;
+    const playing = musicPlaying;
+    for (let i = 0; i < 5; i++) {
+      ctx.beginPath();
+      ctx.strokeStyle = colors[i];
+      ctx.globalAlpha = playing ? 0.5 + Math.sin(t * 0.3 + i) * 0.3 : 0.15;
+      ctx.lineWidth = 1;
+      for (let x = 0; x < w; x++) {
+        const freq = 0.02 + i * 0.008;
+        const amp = playing ? (8 + i * 4) * (0.5 + Math.sin(t * 0.1 + i * 0.7) * 0.5) : 3;
+        const y = h/2 + Math.sin(x * freq + t * (0.02 + i * 0.007)) * amp;
+        x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    t += 0.5;
+    requestAnimationFrame(drawViz);
+  }
+  drawViz();
+}
+window.addEventListener('load', () => setTimeout(startViz, 500));
+window.addEventListener('resize', () => {
+  const c = document.getElementById('viz-canvas');
+  if (c) { c.width = c.offsetWidth; }
+});
+
+/* ─── AMBIENT MUSIC ENGINE ─── */
+let audioCtx = null, musicPlaying = false;
+let masterGain, nodes = [];
+
+function buildMusic() {
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  masterGain = audioCtx.createGain();
+  masterGain.gain.setValueAtTime(0, audioCtx.currentTime);
+  masterGain.gain.linearRampToValueAtTime(0.18, audioCtx.currentTime + 4);
+  masterGain.connect(audioCtx.destination);
+
+  // Deep reverb simulation via convolver
+  const convolver = audioCtx.createConvolver();
+  const bufLen = audioCtx.sampleRate * 4;
+  const irBuf = audioCtx.createBuffer(2, bufLen, audioCtx.sampleRate);
+  for (let c = 0; c < 2; c++) {
+    const d = irBuf.getChannelData(c);
+    for (let i = 0; i < bufLen; i++) d[i] = (Math.random()*2-1) * Math.pow(1 - i/bufLen, 2.5);
+  }
+  convolver.buffer = irBuf;
+  convolver.connect(masterGain);
+
+  const reverbGain = audioCtx.createGain();
+  reverbGain.gain.value = 0.4;
+  reverbGain.connect(convolver);
+
+  // Drone frequencies — dark ambient chord
+  const drones = [27.5, 55, 82.41, 110, 164.81];
+  drones.forEach((freq, i) => {
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    const filter = audioCtx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.value = 300 + i * 80;
+    filter.Q.value = 2;
+    osc.type = i % 2 === 0 ? 'sawtooth' : 'sine';
+    osc.frequency.value = freq;
+    // Slow pitch drift
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    osc.frequency.linearRampToValueAtTime(freq * 1.003, audioCtx.currentTime + 8 + i * 3);
+    osc.frequency.linearRampToValueAtTime(freq, audioCtx.currentTime + 16 + i * 3);
+    g.gain.value = 0.06 / (i + 1);
+    osc.connect(filter);
+    filter.connect(g);
+    g.connect(masterGain);
+    g.connect(reverbGain);
+    osc.start();
+    nodes.push(osc, g, filter);
+  });
+
+  // Slow pulsing pad
+  const padFreqs = [110, 138.59, 164.81, 220];
+  padFreqs.forEach((freq, i) => {
+    const osc = audioCtx.createOscillator();
+    const lfo = audioCtx.createOscillator();
+    const lfoGain = audioCtx.createGain();
+    const g = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = freq;
+    lfo.type = 'sine';
+    lfo.frequency.value = 0.08 + i * 0.02;
+    lfoGain.gain.value = 0.025;
+    lfo.connect(lfoGain);
+    lfoGain.connect(g.gain);
+    g.gain.value = 0.04;
+    osc.connect(g);
+    g.connect(reverbGain);
+    osc.start();
+    lfo.start();
+    nodes.push(osc, lfo, lfoGain, g);
+  });
+
+  // Occasional high shimmer
+  function shimmer() {
+    if (!musicPlaying) return;
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    const freq = [440, 523.25, 659.25, 880][Math.floor(Math.random()*4)];
+    osc.type = 'sine';
+    osc.frequency.value = freq;
+    g.gain.setValueAtTime(0, audioCtx.currentTime);
+    g.gain.linearRampToValueAtTime(0.012, audioCtx.currentTime + 1.5);
+    g.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 5);
+    osc.connect(g);
+    g.connect(reverbGain);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 6);
+    setTimeout(shimmer, 4000 + Math.random() * 8000);
+  }
+  setTimeout(shimmer, 3000);
+
+  // Deep slow pulse beat
+  function pulse() {
+    if (!musicPlaying) return;
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = 55;
+    g.gain.setValueAtTime(0, audioCtx.currentTime);
+    g.gain.linearRampToValueAtTime(0.15, audioCtx.currentTime + 0.05);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.2);
+    osc.connect(g);
+    g.connect(masterGain);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 1.5);
+    setTimeout(pulse, 2400 + Math.random() * 800);
+  }
+  setTimeout(pulse, 2000);
+}
+
+function toggleMusic() {
+  const btn = document.getElementById('music-btn');
+  if (!musicPlaying) {
+    if (!audioCtx) buildMusic();
+    else audioCtx.resume();
+    musicPlaying = true;
+    btn.textContent = '♪ PLAYING';
+    btn.classList.add('playing');
+  } else {
+    if (audioCtx) {
+      masterGain.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 1.5);
+      setTimeout(() => audioCtx && audioCtx.suspend(), 1500);
+    }
+    musicPlaying = false;
+    btn.textContent = '♪ PLAY';
+    btn.classList.remove('playing');
+  }
+}
+</script>
+</body>
+</html>
